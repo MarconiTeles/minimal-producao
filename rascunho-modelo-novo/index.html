@@ -1,0 +1,928 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Resumo que matou a Daily · qui 03/12 · Minimal Club</title>
+<meta name="description" content="Resumo antes da daily · o que está parado, o que está pronto para revisão, o que está em produção e o que foi entregue.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Minimal Club · Copy e Vídeo">
+<meta property="og:title" content="Resumo que matou a Daily · qui 03/12">
+<meta property="og:description" content="Resumo antes da daily · o que está parado, o que está pronto para revisão, o que está em produção e o que foi entregue.">
+<meta property="og:url" content="https://marconiteles.github.io/minimal-producao/rascunho-modelo-novo/">
+<meta property="og:image" content="https://marconiteles.github.io/minimal-producao/rascunho-modelo-novo/og.jpg?v=1796317303973">
+<meta property="og:image:secure_url" content="https://marconiteles.github.io/minimal-producao/rascunho-modelo-novo/og.jpg?v=1796317303973">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#17191B">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--canvas:#17191b;--s1:#1d2023;--s2:#232629;--s3:#2b2e32;--ink:#eff0f1;--ink2:#cdd1d5;--ink3:#b3b8bd;--line:rgb(239 240 241/.09);--line2:rgb(239 240 241/.16);--accent:#f4762e;--red:#ff7a7f;color-scheme:dark}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--canvas);color:var(--ink);font:14px/1.4 Inter,"Inter Variable",system-ui,sans-serif;font-feature-settings:"tnum" 1}
+a{color:inherit}
+:focus-visible{outline:2px solid #80baff;outline-offset:2px;border-radius:4px}
+.sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+.e-parada{--c:229 72 77;--ct:#ff9a9e}.e-revisar{--c:59 130 246;--ct:#8ab8ff}.e-producao{--c:245 200 66;--ct:#f5c842}.e-entregue{--c:48 164 108;--ct:#5fd19a}
+/* Estrutura: coluna lateral com o resumo + tabela larga */
+.wrap{max-width:1640px;margin:0 auto;padding:28px 28px 48px;display:grid;grid-template-columns:334px minmax(0,1fr);column-gap:28px;align-items:start}
+.lado{display:grid;gap:18px;align-content:start;min-width:0}
+@media (min-width:1180px) and (min-height:767px){.lado{position:sticky;top:28px}.lado:has(details[open]){position:static}}
+.marca{display:flex;align-items:center;gap:8px;color:var(--ink3);font-size:12.5px;font-weight:500;white-space:nowrap}
+.marca i{width:8px;height:8px;border-radius:50%;background:var(--accent)}
+h1{font-size:24px;line-height:1.15;margin:10px 0 0;font-weight:700;letter-spacing:-.02em;white-space:nowrap}
+h1 .data{display:block;color:var(--accent)}
+.sub{margin:8px 0 0;color:var(--ink3);font-size:13px;line-height:1.45}.sub span{display:block;white-space:nowrap}
+/* 1. Números, em vídeos (cada tile também filtra a lista) */
+.rotulo{margin:0 0 8px;font-size:10.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--ink3);display:flex;justify-content:space-between;gap:8px;white-space:nowrap}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:1fr;gap:8px}
+.tile{display:block;border-radius:10px;overflow:hidden;background:rgb(var(--c)/.14);border:1px solid rgb(var(--c)/.38);min-width:0;cursor:pointer}
+.tile:hover{background:rgb(var(--c)/.2)}
+.tile::before{content:"";display:block;height:4px;background:rgb(var(--c))}
+.tc{display:block;padding:8px 12px 9px}
+.num{display:block;font-size:28px;font-weight:700;line-height:1;letter-spacing:-.02em}
+.tile.zero .num{color:rgb(239 240 241/.5)}
+.tile .rot{display:block;margin-top:5px;font-size:12.5px;font-weight:600;white-space:nowrap}
+.tile .obs{display:block;font-size:11.5px;line-height:1.35;color:var(--ink2);white-space:pre}.tile .o2,.tile .o3.curto{display:none}.tile .o3.longo{display:block}
+.tile.atraso .obs{color:rgb(255 255 255/.84);font-weight:500}
+.tile.atraso{border-color:rgb(229 72 77);box-shadow:0 0 0 1px rgb(229 72 77/.55)}.tile.e-parada.atraso{background:rgb(229 72 77/.34)}.tile.e-parada.atraso .num{color:#fff}
+@media (min-width:1180px){.wrap.largo{grid-template-columns:354px minmax(0,1fr)}.lado.compacto{gap:14px}.compacto .tc{padding:6px 8px 7px}.compacto .tn{display:flex;align-items:baseline;gap:8px}.compacto .num{font-size:24px}.compacto .tile .rot{margin-top:0}.compacto .tile .o2,.compacto .tile .o3.curto{display:inline}.compacto .tile .o3.longo{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.compacto .alerta a{min-height:46px;padding:3px 8px}.compacto .alerta a.um,.compacto .alerta summary{min-height:42px}}
+.barra{display:flex;gap:3px;height:6px;margin-top:10px}.barra i{border-radius:99px;background:rgb(var(--c));min-width:6px}
+.pular{display:none}
+/* 2. Antes da daily: nunca corta; o excedente de "vence hoje" abre no próprio bloco */
+.alerta{border:1px solid var(--line2);background:var(--s1);border-radius:14px;padding:12px 12px 4px}
+.alerta.tem{border-color:rgb(229 72 77/.55);background:rgb(229 72 77/.09)}
+.alerta h2{margin:0;font-size:15px;font-weight:700;white-space:nowrap}
+.res{display:flex;align-items:center;gap:8px;margin:0;padding:3px 0 9px;font-size:12.5px;color:var(--ink2);white-space:nowrap}
+.res i{flex:none;width:8px;height:8px;border-radius:50%;background:rgb(48 164 108)}
+.alerta.tem .res{color:#ffb1b4;font-weight:600}.alerta.tem .res i{background:rgb(229 72 77)}
+.alerta ul{list-style:none;margin:0;padding:0}
+.alerta li{border-top:1px solid var(--line)}
+.alerta a,.alerta summary{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:8px;align-items:center;text-decoration:none;min-height:50px;padding:5px 8px;margin:0 -8px;border-radius:8px}
+.alerta a.um,.alerta summary{min-height:44px}
+.alerta a:hover,.alerta summary:hover{background:rgb(239 240 241/.05)}
+.alerta summary{cursor:pointer;list-style:none;font-size:12.5px;font-weight:600;color:#ffa56b;white-space:nowrap}
+.alerta summary::-webkit-details-marker{display:none}
+.alerta summary .abre::after{content:"▸";color:var(--ink2);font-size:12px}
+.alerta details[open]>summary .abre::after{content:"▾"}
+.l1,.l2{grid-column:1;display:flex;align-items:center;gap:6px;min-width:0;white-space:nowrap;font-size:12.5px}
+.l1{color:var(--ink2)}.l1 b{color:var(--ink);font-weight:600}
+.l2{color:var(--ink3);margin-top:4px}
+.l2 .tt{color:var(--ink);font-weight:500;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.l2 .nn{flex:none}
+.com{overflow:hidden;text-overflow:ellipsis;min-width:0}.com.forte{color:var(--ink);font-weight:500}
+.vai{grid-column:2;grid-row:1/3;color:var(--ink3);font-size:16px}
+.selo{flex:none;display:inline-block;padding:2px 7px;border-radius:6px;font-size:11.5px;font-weight:700;line-height:1.35;white-space:nowrap;color:#ffb1b4;background:rgb(229 72 77/.2);border:1px solid rgb(229 72 77/.55)}
+.selo.hoje{color:#ffa56b;background:rgb(244 118 46/.16);border-color:rgb(244 118 46/.5)}
+.selo.cinza{color:var(--ink2);background:rgb(239 240 241/.07);border-color:var(--line2)}
+/* 3. Tabela única */
+.lista{min-width:0}
+.cab-lista{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px;min-height:32px}
+.cab-lista h2{margin:0;font-size:16px;font-weight:700;white-space:nowrap;scroll-margin-top:12px}
+.cab-lista h2 .n{font-weight:500;color:var(--ink3);margin-left:6px}.cab-lista h2 .n:not(.n-todas){display:none}
+.filtro{display:flex;gap:6px;position:relative}
+.filtro label{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 11px;border-radius:99px;border:1px solid var(--line2);font-size:12.5px;font-weight:600;cursor:pointer;white-space:pre;user-select:none}
+.filtro label:hover{background:rgb(239 240 241/.05)}
+.filtro label i{width:7px;height:7px;border-radius:50%;background:rgb(var(--c))}
+.filtro .fc{font-weight:500;opacity:.7}
+.filtro input:checked+label{background:var(--ink);border-color:var(--ink);color:var(--canvas)}
+.filtro input:focus-visible+label,.grupo input:focus-visible+label{outline:2px solid #80baff;outline-offset:2px}
+.cartao{border:1px solid var(--line);border-radius:14px;background:var(--s1);overflow:clip}
+.tab{width:100%;border-collapse:separate;border-spacing:0;font-size:13px}
+.tab th{position:sticky;top:0;z-index:2;background:var(--s2);text-align:left;font-size:10.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--ink3);padding:11px 8px 10px;white-space:nowrap;border-bottom:1px solid var(--line2)}
+.tab td{padding:8px;border-bottom:1px solid var(--line);vertical-align:middle;white-space:nowrap}
+.tab tbody tr:last-child td{border-bottom:0}
+.tab th.c-st,.tab td.c-st{padding-left:16px;padding-right:8px;text-align:center}
+.tab th.c-link,.tab td.c-link{padding-left:12px;padding-right:18px;text-align:right}
+.tab tbody tr{scroll-margin-top:52px}
+.tab tbody tr:hover td{background:rgb(239 240 241/.03)}
+.c-st{box-shadow:inset 3px 0 0 rgb(var(--c))}
+.pt{display:block;width:10px;height:10px;margin:0 auto;border-radius:50%;background:rgb(var(--c))}
+.tab td.c-mini{width:36px;padding-right:4px}
+.mini{position:relative;display:flex;align-items:center;justify-content:center;width:36px;height:48px;border-radius:6px;overflow:hidden;background:var(--pc);color:var(--pt);font-size:11.5px;line-height:1}
+.mini b{font-weight:700;letter-spacing:-.01em}
+.mini img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;background:var(--s3)}
+.cu{display:inline-flex;align-items:center;height:17px;padding:0 6px;border-radius:4px;background:var(--pc);color:var(--pt);font-size:10px;font-weight:600;letter-spacing:.04em;white-space:nowrap}
+.cu.longo{padding:0 5px;font-size:9.5px;letter-spacing:0}
+@supports (background:color-mix(in srgb,red 10%,blue)){
+ .mini{background:color-mix(in srgb,var(--pc) 26%,var(--s2));color:color-mix(in srgb,var(--pc) 45%,#fff);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--pc) 58%,transparent)}
+ .cu{background:color-mix(in srgb,var(--pc) 24%,transparent);color:color-mix(in srgb,var(--pc) 42%,#fff);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--pc) 48%,transparent)}
+ .e-entregue .cu{background:none;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--pc) 38%,transparent)}
+}
+.tab td.c-peca{width:100%;max-width:0;padding-left:10px;padding-right:18px}
+.c-peca .tt{font-size:14px;font-weight:600;line-height:1.3;overflow:hidden;text-overflow:ellipsis}
+.dt{display:flex;gap:4px;margin-top:2px;font-size:12px;line-height:1.35;color:var(--ink3)}
+.dt b{flex:none;font-weight:500;color:var(--ink2)}.dt .pista{flex:none;min-width:0;overflow:hidden;text-overflow:ellipsis;color:var(--ink2)}.dt .ctx{flex:0 1000 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.sg{display:inline-block}.sg+.sg{margin-left:4px}
+.anc{position:absolute;scroll-margin-top:64px}
+.sit{display:block;font-weight:600;color:var(--ct)}
+.c-sit .cu{margin-top:4px}
+.pz{font-weight:500}.pz.hoje{color:#ff9552;font-weight:700}.fraco{color:var(--ink3);font-weight:400}
+.c-prazo small{display:block;margin-top:3px;font-size:11.5px;color:var(--ink2)}.c-prazo small.ent{color:var(--ink3)}.c-prazo small.tarde{color:var(--ink3)}.c-prazo small .mais-d{color:#e9b384;font-weight:600}
+.c-onde .q{display:block;font-weight:500}.c-onde .q.fraco{color:var(--ink3);font-weight:400}.c-onde .d{display:block;margin-top:1px;font-size:11.5px;color:var(--ink3)}
+.ir{display:inline-flex;align-items:center;gap:4px;min-height:32px;font-size:12.5px;font-weight:600;text-decoration:underline;text-decoration-color:rgb(239 240 241/.4);text-underline-offset:3px}
+a.ir:hover{text-decoration-color:currentColor}
+.ir.sem{color:#858a8f;font-weight:400;text-decoration:none;justify-content:flex-end;min-width:20px}
+/* título (ou nome) que não coube vira botão: toque abre o texto inteiro, segundo toque fecha */
+.tb{all:unset;box-sizing:border-box;display:block;position:relative;max-width:100%;cursor:pointer}
+.tx{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-decoration:underline dotted rgb(239 240 241/.55);text-underline-offset:3px}
+.tb:focus-visible{outline:2px solid #80baff;outline-offset:2px;border-radius:4px}
+.com-botao{overflow:visible!important}.aberto>.tb>.tx{white-space:normal;overflow:visible;overflow-wrap:anywhere}
+.ult{display:none}
+.dc,.qc{display:none}
+#sem-alvo{position:fixed;top:0;left:0;width:0;height:0}
+/* realce da âncora: ~2 s, com borda à esquerda */
+@keyframes realce{0%,70%{background-color:rgb(244 118 46/.18)}}
+@keyframes realce-borda{0%,70%{box-shadow:inset 4px 0 0 var(--accent)}}
+.tab tbody tr:target td,.tab tbody tr:has(.anc:target) td{animation:realce 2.4s ease-out}
+.tab tbody tr:target td.c-st,.tab tbody tr:has(.anc:target) td.c-st{animation:realce 2.4s ease-out,realce-borda 2.4s ease-out}
+@media (prefers-reduced-motion:reduce){.tab tbody tr:target td,.tab tbody tr:has(.anc:target) td{animation:none;background-color:rgb(244 118 46/.12)}}
+/* grupo das entregues (recolhido) e estados vazios do filtro */
+.tab tr.grupo td{padding:0;box-shadow:inset 3px 0 0 rgb(var(--c))}
+.grupo label{display:flex;align-items:center;gap:12px;min-height:50px;padding:0 18px 0 17px;cursor:pointer;font-size:13px;color:var(--ink2)}
+.grupo label .pt{margin:0}.grupo label b{color:var(--ink);font-weight:600}.grupo .gt{flex:1;min-width:0}
+.grupo .abre::after{content:"Mostrar ▸";font-size:12.5px;font-weight:600;color:var(--ink)}
+.grupo input:checked+label .abre::after{content:"Recolher ▾"}
+.tab tr.vazio{display:none}.tab tr.vazio td{padding:26px 16px;color:var(--ink3);text-align:center;box-shadow:none}.vazio .pt{display:inline-block;margin:0 8px 0 0}
+.lista:has(#f-parada:checked) tbody tr:not(.e-parada):not(:target):not(:has(.anc:target)){display:none}.lista:has(#f-parada:checked) tbody tr.vazio.e-parada{display:table-row}.lista:has(#f-parada:checked) .n-todas{display:none}.lista:has(#f-parada:checked) .n-parada{display:inline}.wrap:has(#f-parada:checked) .tile.e-parada{outline:2px solid rgb(var(--c));outline-offset:1px}
+.lista:has(#f-revisar:checked) tbody tr:not(.e-revisar):not(:target):not(:has(.anc:target)){display:none}.lista:has(#f-revisar:checked) tbody tr.vazio.e-revisar{display:table-row}.lista:has(#f-revisar:checked) .n-todas{display:none}.lista:has(#f-revisar:checked) .n-revisar{display:inline}.wrap:has(#f-revisar:checked) .tile.e-revisar{outline:2px solid rgb(var(--c));outline-offset:1px}
+.lista:has(#f-producao:checked) tbody tr:not(.e-producao):not(:target):not(:has(.anc:target)){display:none}.lista:has(#f-producao:checked) tbody tr.vazio.e-producao{display:table-row}.lista:has(#f-producao:checked) .n-todas{display:none}.lista:has(#f-producao:checked) .n-producao{display:inline}.wrap:has(#f-producao:checked) .tile.e-producao{outline:2px solid rgb(var(--c));outline-offset:1px}
+.lista:has(#f-entregue:checked) tbody tr:not(.e-entregue):not(:target):not(:has(.anc:target)){display:none}.lista:has(#f-entregue:checked) tbody tr.vazio.e-entregue{display:table-row}.lista:has(#f-entregue:checked) .n-todas{display:none}.lista:has(#f-entregue:checked) .n-entregue{display:inline}.wrap:has(#f-entregue:checked) .tile.e-entregue{outline:2px solid rgb(var(--c));outline-offset:1px}
+.lista:not(:has(#ver-entregues:checked,#f-entregue:checked)) tbody tr.e-entregue:not(.grupo):not(:target):not(:has(.anc:target)){display:none}
+.lista:has(#f-entregue:checked) tbody tr.grupo{display:none}
+.legenda{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:20px;color:var(--ink3);font-size:12.5px}
+.nota{color:var(--ink3);font-size:12.5px;line-height:1.5;margin:10px 0 0;max-width:92ch}
+footer{margin-top:24px;padding-top:12px;border-top:1px solid var(--line);color:var(--ink3);font-size:12.5px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+/* Tela média: resumo em cima, tabela embaixo */
+@media (max-width:1179px){
+ .wrap{display:block;padding:24px 24px 40px}
+ .lado{margin:0 0 24px}
+ .tiles{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .alerta>ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:32px}.alerta li.mais{grid-column:1/-1}
+}
+/* Celular: cartão de linhas curtas no eixo do título. 1) título e detalhe; 2) Situação + status | prazo;
+   3) Onde · Demandante | link. Na peça atrasada o selo com a data ganha a linha dele. Nenhum campo quebra linha. */
+@media (max-width:899px){
+ .wrap{padding:20px 16px 36px}
+ .lado{gap:14px;margin-bottom:18px}
+ h1{font-size:23px}
+ .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.tc{padding:7px 10px 8px}.tn{display:flex;align-items:baseline;gap:8px}.num{font-size:24px}.tile .rot{margin-top:0}.tile .o2,.tile .o3.curto{display:inline}.tile .o3.longo{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.so-largo{display:none}
+ .pular{display:inline-flex;align-items:center;gap:6px;min-height:44px;margin-top:4px;font-size:13px;font-weight:600;text-decoration:underline;text-decoration-color:rgb(239 240 241/.4);text-underline-offset:3px;white-space:nowrap}
+ .alerta>ul{display:block}
+ .cab-lista{display:contents}.cab-lista h2{margin-bottom:2px;scroll-margin-top:8px}
+ .filtro{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;position:sticky;top:0;z-index:3;background:var(--canvas);margin:0 -16px 4px;padding:8px 16px}
+ .filtro label{flex-direction:column;justify-content:center;gap:1px;height:46px;padding:0 2px;border-radius:10px;font-size:12px;white-space:nowrap;border-bottom:2px solid rgb(var(--c,163 168 173))}
+ .filtro label i{display:none}.filtro .fc{font-size:11.5px}
+ .filtro input:checked+label{border-bottom-color:rgb(var(--c,239 240 241))}
+ .cartao{border:0;border-radius:0;background:none;overflow:visible}
+ .tab,.tab tbody{display:block}
+ .tab thead{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%)}
+ .tab tbody tr{position:relative;display:grid;grid-template-columns:52px minmax(0,1fr) auto var(--lk,0px);grid-template-areas:"mini peca peca peca" "mini sit prazo prazo" "mini onde onde link";align-items:center;background:var(--s1);border:1px solid var(--line);border-radius:12px;box-shadow:inset 3px 0 0 rgb(var(--c));padding:10px 10px 10px 12px;margin-bottom:8px;scroll-margin-top:78px}
+ .tab tbody tr.tem-link{--lk:66px}
+ .tab tbody tr.pz2{grid-template-areas:"mini peca peca peca" "mini prazo prazo prazo" "mini sit sit sit" "mini onde onde link"}
+ .tab td,.tab td.c-st,.tab td.c-link,.tab td.c-mini,.tab td.c-peca{display:block;width:auto;max-width:none;padding:0;border:0;min-width:0;box-shadow:none;text-align:left}
+ .tab tbody tr:hover td{background:none}
+ .tab tbody tr:target td,.tab tbody tr:has(.anc:target) td,.tab tbody tr:target td.c-st,.tab tbody tr:has(.anc:target) td.c-st{animation:none;background:none}
+ @keyframes realce-cartao{0%,70%{background-color:#3a2a22;box-shadow:inset 4px 0 0 var(--accent)}}
+ .tab tbody tr:target,.tab tbody tr:has(.anc:target){animation:realce-cartao 2.4s ease-out}
+ .anc{scroll-margin-top:90px}
+ /* a borda colorida e a palavra da Situação já marcam o estado: o ponto fica só para leitor de tela */
+ .tab td.c-st{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%)}
+ /* miniatura sempre 44×78 (9:16), alinhada ao topo: não estica nem no cartão mais alto */
+ .tab td.c-mini{grid-area:mini;align-self:start}.mini{width:44px;height:78px}
+ .tab td.c-peca{grid-area:peca}.dt .ctx{display:none}.dt .pista{flex:0 1 auto}.e-entregue .dt .ver{display:none}.dt .ult{display:block;flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}
+ .tb::after{content:"";position:absolute;inset:-14px 0}
+ .tab td.c-sit{grid-area:sit;display:flex;align-items:center;gap:7px;margin-top:7px;font-size:13px}.sit{display:inline}.c-sit .cu{margin-top:0}
+ .tab td.c-prazo{grid-area:prazo;justify-self:end;margin-top:7px;padding-left:10px;text-align:right;font-size:12.5px}
+ .tab tr.pz2 td.c-prazo{justify-self:start;display:flex;align-items:center;gap:8px;padding-left:0;text-align:left}.tab tr.pz2 .c-prazo small{display:inline;margin:0;font-size:12px}
+ .tab td.c-onde{grid-area:onde;display:flex;margin-top:5px;font-size:12px;line-height:1.35}
+ .c-onde .q{display:block;min-width:0;overflow:hidden;text-overflow:ellipsis}.c-onde .d{display:block;flex:none;margin:0;font-size:11.5px;white-space:pre}.c-onde .d::before{content:" · "}
+ .dl{display:none}.dc{display:inline}.q.curto .ql{display:none}.q.curto .qc{display:inline}.q.curto.aberto .ql{display:inline}.q.curto.aberto .qc{display:none}
+ /* o link é uma área do grid, sempre na última linha do cartão; a área de toque de 44 px vem do ::after */
+ .tab td.c-link{grid-area:link;justify-self:end;margin-top:5px}
+ .ir{position:relative;min-height:0;font-size:12px}.ir::after{content:"";position:absolute;inset:-14px 0 -14px -8px}
+ .ir.sem{position:absolute;width:1px;height:1px;min-width:0;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%)}.ir.sem::after{content:none}
+ .tab tbody tr.grupo{display:block;padding:0}.tab tr.grupo td{box-shadow:none}.grupo label{padding:0 12px 0 14px;gap:10px}
+ .tab tr.vazio td{padding:22px 12px;background:var(--s1);border:1px solid var(--line);border-radius:12px;text-align:center}
+ .tab tbody tr.vazio{box-shadow:none;border:0;background:none;padding:0}
+ @media (prefers-reduced-motion:reduce){.tab tbody tr:target,.tab tbody tr:has(.anc:target){animation:none;background-color:#3a2a22}}
+ .lista:has(#f-parada:checked) tbody tr.vazio.e-parada{display:block}.lista:has(#f-revisar:checked) tbody tr.vazio.e-revisar{display:block}.lista:has(#f-producao:checked) tbody tr.vazio.e-producao{display:block}.lista:has(#f-entregue:checked) tbody tr.vazio.e-entregue{display:block}
+ .legenda{margin-top:16px}
+ footer{margin-top:20px}
+}
+</style>
+</head>
+<body>
+<span id="sem-alvo" aria-hidden="true"></span>
+<div class="wrap">
+  <div class="lado">
+    <header>
+      <div class="marca"><i></i>Minimal Club · Copy e Vídeo</div>
+      <h1>Resumo que matou a Daily <span class="data">qui 03/12</span></h1>
+      <p class="sub"><span>Situação às 14h01</span><span>Desde a daily de qua 02/12, 13h45</span></p>
+    </header>
+    <section aria-labelledby="t-numeros">
+      <h2 class="rotulo" id="t-numeros"><span>Vídeos por situação</span><span>224 vídeos</span></h2>
+      <div class="tiles"><label class="tile e-parada" for="f-parada" title="Filtrar a lista: Parada"><span class="tc"><span class="tn"><b class="num">11</b><span class="rot">Parada</span></span><span class="obs">4 peças</span></span></label><label class="tile e-revisar zero" for="f-revisar" title="Filtrar a lista: Pronta"><span class="tc"><span class="tn"><b class="num">0</b><span class="rot">Pronta</span></span><span class="obs">nenhuma</span></span></label><label class="tile e-producao" for="f-producao" title="Filtrar a lista: Produção"><span class="tc"><span class="tn"><b class="num">138</b><span class="rot">Produção</span></span><span class="obs">8 peças</span></span></label><label class="tile e-entregue" for="f-entregue" title="Filtrar a lista: Entregue"><span class="tc"><span class="tn"><b class="num">75</b><span class="rot">Entregue</span></span><span class="obs">58 peças</span></span></label></div>
+      <div class="barra" role="img" aria-label="Parada: 11 vídeos, Pronta: 0 vídeos, Produção: 138 vídeos, Entregue: 75 vídeos"><i class="e-parada" style="flex:11 1 0"></i><i class="e-producao" style="flex:138 1 0"></i><i class="e-entregue" style="flex:75 1 0"></i></div>
+      <a class="pular" href="#pecas">Ir para peças <span aria-hidden="true">↓</span></a>
+    </section>
+    <section class="alerta" aria-labelledby="t-alerta">
+  <h2 id="t-alerta">Antes da daily</h2>
+  <p class="res"><i></i>Nenhuma revisão ou edição atrasada.</p>
+  <ul><li><a href="#fazendo-17tr6jhe97c"><span class="l1"><span class="selo hoje">Vence hoje</span><span class="com" title="Joana">com <b>Joana</b></span></span><span class="l2"><span class="tt" title="Calça Comfort - Frente para a Câmera - Comparação - Calça Italiana x Calça Brasileira - 1B - 5H">Calça Italiana x Calça Brasileira</span><span class="nn">· 5 vídeos</span></span><span class="vai" aria-hidden="true">›</span></a></li><li><a href="#fazendo-17tr6jhe90e"><span class="l1"><span class="selo hoje">Vence hoje</span><span class="com" title="Marconi">com <b>Marconi</b></span></span><span class="l2"><span class="tt" title="Calça Comfort - Frente para a Câmera - Novos Avatares - 10B - 10H">Novos Avatares</span><span class="nn">· 100 vídeos</span></span><span class="vai" aria-hidden="true">›</span></a></li><li><a href="#fazer-17tr6jhe5ez"><span class="l1"><span class="selo hoje">Vence hoje</span><span class="com" title="Marconi">com <b>Marconi</b></span></span><span class="l2"><span class="tt" title="Camiseta B2B - Leva 1 - 3 roteiros + 4 hooks - 24 vídeos (12 Nasser + 12 IA)">3 roteiros + 4 hooks</span><span class="nn">· 24 vídeos</span></span><span class="vai" aria-hidden="true">›</span></a></li><li class="mais"><details><summary><span class="st">+1 vencendo hoje</span><span class="abre" aria-hidden="true"></span></summary><ul><li><a href="#fazer-17tr6jh15nu"><span class="l1"><span class="selo hoje">Vence hoje</span><span class="com" title="Marconi">com <b>Marconi</b></span></span><span class="l2"><span class="tt" title="[IA] Camiseta - Big Copy IA - Black Friday - H2 Marido e Mulher">H2 Marido e Mulher</span><span class="nn">· ≈1 vídeo</span></span><span class="vai" aria-hidden="true">›</span></a></li></ul></details></li><li><a class="um" href="#antigos-86ahqafkv"><span class="l1"><span class="selo cinza">Parada há +30 dias</span><span class="com forte">4 peças · 11 vídeos</span></span><span class="vai" aria-hidden="true">›</span></a></li></ul>
+</section>
+  </div>
+  <main class="lista">
+    <div class="cab-lista">
+      <h2 id="pecas">Peças<span class="n n-todas">70</span><span class="n n-parada">4</span><span class="n n-revisar">0</span><span class="n n-producao">8</span><span class="n n-entregue">58</span></h2>
+      <div class="filtro" role="radiogroup" aria-label="Filtrar por situação">
+    <input class="sr" type="radio" name="f" id="f-todas" checked><label for="f-todas"><span class="fr">Todas</span> <span class="fc">70</span></label>
+    <input class="sr" type="radio" name="f" id="f-parada"><label for="f-parada" class="e-parada"><i aria-hidden="true"></i><span class="fr">Parada</span> <span class="fc">4</span></label>
+    <input class="sr" type="radio" name="f" id="f-revisar"><label for="f-revisar" class="e-revisar"><i aria-hidden="true"></i><span class="fr">Pronta</span> <span class="fc">0</span></label>
+    <input class="sr" type="radio" name="f" id="f-producao"><label for="f-producao" class="e-producao"><i aria-hidden="true"></i><span class="fr">Produção</span> <span class="fc">8</span></label>
+    <input class="sr" type="radio" name="f" id="f-entregue"><label for="f-entregue" class="e-entregue"><i aria-hidden="true"></i><span class="fr">Entregue</span> <span class="fc">58</span></label>
+  </div>
+    </div>
+    <div class="cartao">
+      <table class="tab" role="table">
+        <caption class="sr">Peças na ordem de atenção: atrasadas, as que vencem hoje, paradas, prontas para revisão, em produção e entregues</caption>
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col" class="c-st"><abbr title="Status" style="text-decoration:none">St</abbr></th><th role="columnheader" scope="col"><span class="sr">Miniatura</span></th><th role="columnheader" scope="col">Peça</th><th role="columnheader" scope="col">Situação</th><th role="columnheader" scope="col">Prazo</th><th role="columnheader" scope="col">Onde</th><th role="columnheader" scope="col" class="c-link">Link</th></tr></thead>
+        <tbody role="rowgroup">
+<tr role="row" class="e-producao" id="fazendo-17tr6jhe97c">
+<td role="cell" class="c-st"><i class="pt" role="img" aria-label="Produção"></i></td>
+<td role="cell" class="c-mini"><span class="mini" style="--pc:#e16b16;--pt:#17191b" role="img" aria-label="Sem miniatura, 5 vídeos"><b aria-hidden="true">5v</b></span></td>
+<td role="cell" class="c-peca"><div class="tt" title="Calça Comfort - Frente para a Câmera - Comparação - Calça Italiana x Calça Brasileira - 1B - 5H">Calça Italiana x Calça Brasileira</div><div class="dt" title="5 vídeos · 0 de 5 na galeria · Calça Comfort · Frente para a Câmera · Comparação"><b>5 vídeos</b><span class="pista">· 0 de 5 na galeria</span><span class="ctx"><span class="sg">· Calça Comfort</span><span class="sg">· Frente para a Câmera</span><span class="sg">· Comparação</span></span></div></td>
+<td role="cell" class="c-sit"><span class="sit">Produção</span><span class="cu" style="--pc:#e16b16;--pt:#17191b">EDITANDO</span></td>
+<td role="cell" class="c-prazo"><span class="pz hoje">Hoje</span></td>
+<td role="cell" class="c-onde"><span class="q" title="Joana">Joana</span><span class="d" title="Demandante Victor"><span class="dl">Demandante Victor</span><span class="dc">Dem. Victor</span></span></td>
+<td role="cell" class="c-link"><span class="ir sem" role="img" aria-label="Sem link">—</span></td>
+</tr>
+<tr role="row" class="e-producao" id="fazendo-17tr6jhe90e">
+<td role="cell" class="c-st"><i class="pt" role="img" aria-label="Produção"></i></td>
+<td role="cell" class="c-mini"><span class="mini" style="--pc:#e16b16;--pt:#17191b" role="img" aria-label="Sem miniatura, 100 vídeos"><b aria-hidden="true">100v</b></span></td>
+<td role="cell" class="c-peca"><div class="tt" title="Calça Comfort - Frente para a Câmera - Novos Avatares - 10B - 10H">Novos Avatares</div><div class="dt" title="100 vídeos · Calça Comfort · Frente para a Câmera"><b>100 vídeos</b><span class="ctx"><span class="sg">· Calça Comfort</span><span class="sg">· Frente para a Câmera</span></span></div></td>
+<td role="cell" class="c-sit"><span class="sit">Produção</span><span class="cu" style="--pc:#e16b16;--pt:#17191b">EDITANDO</span></td>
+<td role="cell" class="c-prazo"><span class="pz hoje">Hoje</span></td>
+<td role="cell" class="c-onde"><span class="q" title="Marconi">Marconi</span><span class="d" title="Demandante Victor"><span class="dl">Demandante Victor</span><span class="dc">Dem. Victor</span></span></td>
+<td role="cell" class="c-link"><span class="ir sem" role="img" aria-label="Sem link">—</span></td>
+</tr>
+<tr role="row" class="e-producao" id="fazer-17tr6jhe5ez">
+<td role="cell" class="c-st"><i class="pt" role="img" aria-label="Produção"></i></td>
+<td role="cell" class="c-mini"><span class="mini" style="--pc:#a18072;--pt:#17191b" role="img" aria-label="Sem miniatura, 24 vídeos"><b aria-hidden="true">24v</b></span></td>
+<td role="cell" class="c-peca"><div class="tt" title="Camiseta B2B - Leva 1 - 3 roteiros + 4 hooks - 24 vídeos (12 Nasser + 12 IA)">3 roteiros + 4 hooks</div><div class="dt" title="24 vídeos · 12 Nasser + 12 IA · Camiseta B2B · Leva 1"><b>24 vídeos</b><span class="ctx"><span class="sg">· 12 Nasser + 12 IA</span><span class="sg">· Camiseta B2B</span><span class="sg">· Leva 1</span></span></div></td>
+<td role="cell" class="c-sit"><span class="sit">Produção</span><span class="cu" style="--pc:#a18072;--pt:#17191b">CAPTADO</span></td>
+<td role="cell" class="c-prazo"><span class="pz hoje">Hoje</span></td>
+<td role="cell" class="c-onde"><span class="q" title="Marconi">Marconi</span><span class="d" title="Demandante ClickBot"><span class="dl">Demandante ClickBot</span><span class="dc">Dem. ClickBot</span></span></td>
+<td role="cell" class="c-link"><span class="ir sem" role="img" aria-label="Sem link">—</span></td>
+</tr>
+<tr role="row" class="e-producao" id="fazer-17tr6jh15nu">
+<td role="cell" class="c-st"><i class="pt" role="img" aria-label="Produção"></i></td>
+<td role="cell" class="c-mini"><span class="mini" style="--pc:#a18072;--pt:#17191b" role="img" aria-label="Sem miniatura, 1 vídeo"><b aria-hidden="true">≈1v</b></span></td>
+<td role="cell" class="c-peca"><div class="tt" title="[IA] Camiseta - Big Copy IA - Black Friday - H2 Marido e Mulher">H2 Marido e Mulher</div><div class="dt" title="≈1 vídeo · IA · Camiseta · Big Copy IA · Black Friday"><b>≈1 vídeo</b><span class="ctx"><span class="sg">· IA</span><span class="sg">· Camiseta</span><span class="sg">· Big Copy IA</span><span class="sg">· Black Friday</span></span></div></td>
+<td role="cell" class="c-sit"><span class="sit">Produção</span><span class="cu" style="--pc:#a18072;--pt:#17191b">CAPTADO</span></td>
+<td role="cell" class="c-prazo"><span class="pz hoje">Hoje</span></td>
+<td role="cell" class="c-onde"><span class="q" title="Marconi">Marconi</span><span class="d" title="Demandante Pedro Nasser"><span class="dl">Demandante Pedro Nasser</span><span class="dc">Dem. Pedro Nasser</span></span></td>
+<td role="cell" class="c-link"><span class="ir sem" role="img" aria-label="Sem link">—</span></td>
+</tr>
+<tr role="row" class="e-parada" id="antigos-86ahqafkv">
+<td role="cell" class="c-st"><i class="pt" role="img" aria-label="Parada"></i></td>
+<td role="cell" class="c-mini"><span class="mini" style="--pc:#9e49ab;--pt:#ffffff" role="img" aria-label="Sem miniatura, 1 vídeo"><b aria-hidden="true">≈1v</b></span></td>
+<td role="cell" class="c-peca"><div class="tt" title="Camiseta_Compre_3_Leve_4_PERFUME_REACT_LARISSA">Camiseta Compre 3 Leve 4 PERFUME REACT LARISSA</div><div class="dt" title="≈1 vídeo · review há +30 dias"><b>≈1 vídeo</b><span class="pista">· review há +30 dias</span></div></td>
+<td role="cell" class="c-sit"><span class="sit">Parada</span><span class="cu" style="--pc:#9e49ab;--pt:#ffffff">REVIEW</span></td>
+<td role="cell" class="c-prazo"><span class="pz fraco">Sem prazo</span></td>
+<td role="cell" class="c-onde"><span class="q fraco" title="Fora do revisor">Fora do revisor</span><span class="d" title="Demandante Marconi"><span class="dl">Demandante Marconi</span><span class="dc">Dem. Marconi</span></span></td>
+<td role="cell" class="c-link"><span class="ir sem" role="img" aria-label="Sem link">—</span></td>
+</tr>
+<tr role="row" class="e-parada" id="antigos-86ah4tn4q">
+<td role="cell" class="c-st"><i class="pt" role="img" aria-label="Parada"></i></td>
+<td role="cell" class="c-mini"><span class="mini" style="--pc:#9e49ab;--pt:#ffffff" role="img" aria-label="Sem miniatura, 4 vídeos"><b aria-hidden="true">4v</b></span></td>
+<td role="cell" class="c-peca"><div class="tt" title="Camiseta Minimal — TOF — Jumanji (4 hooks)">Jumanji</div><div class="dt" title="4 vídeos · review há +30 dias · Camiseta Minimal · TOF"><b>4 vídeos</b><span class="pista">· review há +30 dias</span><span class="ctx"><span class="sg">· Camiseta Minimal</span><span class="sg">· TOF</span></span></div></td>
+<td role="cell" class="c-sit"><span class="sit">Parada</span><span class="cu" style="--pc:#9e49ab;--pt:#ffffff">REVIEW</span></td>
+<td role="cell" class="c-prazo"><span class="pz fraco">Sem prazo</span></td>
+<td role="cell" class="c-onde"><span class="q fraco" title="Fora do revisor">Fora do revisor</span><span class="d" title="Demandante Marconi"><span class="dl">Demandante Marconi</span><span class="dc">Dem. Marconi</span></span></td>
+<td role="cell" class="c-link"><span class="ir sem" role="img" aria-label="Sem link">—</span></td>
+</tr>
+<tr role="row" class="e-parada" id="antigos-86ah4tn2b">
+<td role="cell" class="c-st"><i class="pt" role="img" aria-label="Parada"></i></td>
+<td role="cell" class="c-mini"><span class="mini" style="--pc:#9e49ab;--pt:#ffffff" role="img" aria-label="Sem miniatura, 3 vídeos"><b aria-hidden="true">3v</b></span></td>
+<td role="cell" class="c-peca"><div class="tt" title="Camiseta Minimal — MOF Perfume — Marido e Mulher (3 hooks)">Marido e Mulher</div><div class="dt" title="3 vídeos · review há +30 dias · Camiseta Minimal · MOF Perfume"><b>3 vídeos</b><span class="pista">· review há +30 dias</span><span class="ctx"><span class="sg">· Camiseta Minimal</span><span class="sg">· MOF Perfume</span></span></div></td>
+<td role="cell" class="c-sit"><span class="sit">Parada</span><span class="cu" style="--pc:#9e49ab;--pt:#ffffff">REVIEW</span></td>
+<td role="cell" class="c-prazo"><span class="pz fraco">Sem prazo</span></td>
+<td role="cell" class="c-onde"><span class="q fraco" title="Fora do revisor">Fora do revisor</span><span class="d" title="Demandante Marconi"><span class="dl">Demandante Marconi</span><span class="dc">Dem. Marconi</span></span></td>
+<td role="cell" class="c-link"><span class="ir sem" role="img" aria-label="Sem link">—</span></td>
+</tr>
+<tr role="row" class="e-parada" id="antigos-86ah4tn1p">
+<td role="cell" class="c-st"><i class="pt" role="img" aria-label="Parada"></i></td>
+<td role="cell" class="c-mini"><span class="mini" style="--pc:#9e49ab;--pt:#ffffff" role="img" aria-label="Sem miniatura, 3 vídeos"><b aria-hidden="true">3v</b></span></td>
+<td role="cell" class="c-peca"><div class="tt" title="Camiseta Minimal — MOF Carteira — Gênia (3 hooks)">Gênia</div><div class="dt" title="3 vídeos · review há +30 dias · Camiseta Minimal · MOF Carteira"><b>3 vídeos</b><span class="pista">· review há +30 dias</span><span class="ctx"><span class="sg">· Camiseta Minimal</span><span class="sg">· MOF Carteira</span></span></div></td>
+<td role="cell" class="c-sit"><span class="sit">Parada</span><span class="cu" style="--pc:#9e49ab;--pt:#ffffff">REVIEW</span></td>
+<td role="cell" class="c-prazo"><span class="pz fraco">Sem prazo</span></td>
+<td role="cell" class="c-onde"><span class="q fraco" title="Fora do revisor">Fora do revisor</span><span class="d" title="Demandante Marconi"><span class="dl">Demandante Marconi</span><span class="dc">Dem. Marconi</span></span></td>
+<td role="cell" class="c-link"><span class="ir sem" role="img" aria-label="Sem link">—</span></td>
+</tr>
+<tr role="row" class="e-producao" id="fazer-17tr6jh15nv">
+<td role="cell" class="c-st"><i class="pt" role="img" aria-label="Produção"></i></td>
+<td role="cell" class="c-mini"><span class="mini" style="--pc:#a18072;--pt:#17191b"><b aria-hidden="true">≈1v</b><img src="thumbs/capa-17tr6jh15nv.jpg" alt="Quadro de Marido e Mulher 2" width="36" height="48" decoding="async" onerror="this.remove()"></span></td>
+<td role="cell" class="c-peca"><div class="tt" title="[IA] Camiseta - Big Copy IA - Black Friday - Marido e Mulher 2">Marido e Mulher 2</div><div class="dt" title="≈1 vídeo · IA · Camiseta · Big Copy IA · Black Friday"><b>≈1 vídeo</b><span class="ctx"><span class="sg">· IA</span><span class="sg">· Camiseta</span><span class="sg">· Big Copy IA</span><span class="sg">· Black Friday</span></span></div></td>
+<td role="cell" class="c-sit"><span class="sit">Produção</span><span class="cu" style="--pc:#a18072;--pt:#17191b">CAPTADO</span></td>
+<td role="cell" class="c-prazo"><span class="pz">qui 10/12</span></td>
+<td role="cell" class="c-onde"><span class="q fraco" title="Sem editor">Sem editor</span><span class="d" title="Demandante Pedro Nasser"><span class="dl">Demandante Pedro Nasser</span><span class="dc">Dem. Pedro Nasser</span></span></td>
+<td role="cell" class="c-link"><span class="ir sem" role="img" aria-label="Sem link">—</span></td>
+</tr>
+<tr role="row" class="e-producao" id="fazer-17tr6jh15nr">
+<td role="cell" class="c-st"><i class="pt" role="img" aria-label="Produção"></i></td>
+<td role="cell" class="c-mini"><span class="mini" style="--pc:#a18072;--pt:#17191b" role="img" aria-label="Sem miniatura, 1 vídeo"><b aria-hidden="true">≈1v</b></span></td>
+<td role="cell" class="c-peca"><div class="tt" title="[IA] Camiseta - Big Copy IA - Black Friday - Sequestro Hook Leonardo">Sequestro Hook Leonardo</div><div class="dt" title="≈1 vídeo · IA · Camiseta · Big Copy IA · Black Friday"><b>≈1 vídeo</b><span class="ctx"><span class="sg">· IA</span><span class="sg">· Camiseta</span><span class="sg">· Big Copy IA</span><span class="sg">· Black Friday</span></span></div></td>
+<td role="cell" class="c-sit"><span class="sit">Produção</span><span class="cu" style="--pc:#a18072;--pt:#17191b">CAPTADO</span></td>
+<td role="cell" class="c-prazo"><span class="pz">qui 17/12</span></td>
+<td role="cell" class="c-onde"><span class="q fraco" title="Sem editor">Sem editor</span><span class="d" title="Demandante Pedro Nasser"><span class="dl">Demandante Pedro Nasser</span><span class="dc">Dem. Pedro Nasser</span></span></td>
+<td role="cell" class="c-link"><span class="ir sem" role="img" aria-label="Sem link">—</span></td>
+</tr>
+<tr role="row" class="e-producao" id="fazer-17tr6jh15nx">
+<td role="cell" class="c-st"><i class="pt" role="img" aria-label="Produção"></i></td>
+<td role="cell" class="c-mini"><span class="mini" style="--pc:#a18072;--pt:#17191b" role="img" aria-label="Sem miniatura, 1 vídeo"><b aria-hidden="true">≈1v</b></span></td>
+<td role="cell" class="c-peca"><div class="tt" title="[IA] Camiseta - Big Copy IA - Black Friday - Dr Bomba H2">Dr Bomba H2</div><div class="dt" title="≈1 vídeo · IA · Camiseta · Big Copy IA · Black Friday"><b>≈1 vídeo</b><span class="ctx"><span class="sg">· IA</span><span class="sg">· Camiseta</span><span class="sg">· Big Copy IA</span><span class="sg">· Black Friday</span></span></div></td>
+<td role="cell" class="c-sit"><span class="sit">Produção</span><span class="cu" style="--pc:#a18072;--pt:#17191b">CAPTADO</span></td>
+<td role="cell" class="c-prazo"><span class="pz">qui 24/12</span></td>
+<td role="cell" class="c-onde"><span class="q fraco" title="Sem editor">Sem editor</span><span class="d" title="Demandante Pedro Nasser"><span class="dl">Demandante Pedro Nasser</span><span class="dc">Dem. Pedro Nasser</span></span></td>
+<td role="cell" class="c-link"><span class="ir sem" role="img" aria-label="Sem link">—</span></td>
+</tr>
+<tr role="row" class="e-producao" id="fazendo-17tr6jhe8bq">
+<td role="cell" class="c-st"><i class="pt" role="img" aria-label="Produção"></i></td>
+<td role="cell" class="c-mini"><span class="mini" style="--pc:#e16b16;--pt:#17191b"><b aria-hidden="true">5v</b><img src="thumbs/660c034ff2213f6e.jpg" alt="Quadro de Conforto" width="36" height="48" decoding="async" onerror="this.remove()"></span></td>
+<td role="cell" class="c-peca"><div class="tt" title="[IA] Calça Comfort - Perpétuo - Conforto - 1B - 5H">Conforto</div><div class="dt" title="5 vídeos · v1 · 5 de 5 na galeria · IA · Calça Comfort · Perpétuo"><b>5 vídeos<span class="ver"> · v1</span></b><span class="pista">· 5 de 5 na galeria</span><span class="ctx"><span class="sg">· IA</span><span class="sg">· Calça Comfort</span><span class="sg">· Perpétuo</span></span></div></td>
+<td role="cell" class="c-sit"><span class="sit">Produção</span><span class="cu" style="--pc:#e16b16;--pt:#17191b">EDITANDO</span></td>
+<td role="cell" class="c-prazo"><span class="pz fraco">Sem prazo</span></td>
+<td role="cell" class="c-onde"><span class="q" title="Marconi">Marconi</span><span class="d" title="Demandante Victor"><span class="dl">Demandante Victor</span><span class="dc">Dem. Victor</span></span></td>
+<td role="cell" class="c-link"><span class="ir sem" role="img" aria-label="Sem link">—</span></td>
+</tr>
+<tr role="row" class="grupo e-entregue"><td role="cell" colspan="7"><input class="sr" type="checkbox" id="ver-entregues"><label for="ver-entregues"><i class="pt" aria-hidden="true"></i><span class="gt"><b>58 peças entregues</b><span class="so-largo"> desde a daily</span> · 75 vídeos</span><span class="abre" aria-hidden="true"></span></label></td></tr>
+<tr role="row" class="e-entregue pz2 tem-link" id="concluido-17tr6jhdcjc">
+<td role="cell" class="c-st"><i class="pt" role="img" aria-label="Entregue"></i></td>
+<td role="cell" class="c-mini"><span class="mini" style="--pc:#008844;--pt:#ffffff"><b aria-hidden="true">5v</b><img src="thumbs/4a38232c53ced8f5.jpg" alt="Quadro de Iago" width="36" height="48" decoding="async" onerror="this.remove()"></span></td>
+<td role="cell" class="c-peca"><span class="anc" id="revisado-17tr6jhdcjc"></span><div class="tt" title="[IA] Camiseta Minimal - Caimento - Storytelling - Iago - 1B - 5H">Iago</div><div class="dt" title="5 vídeos · v5–v6 · IA · Camiseta Minimal · Caimento · Storytelling · revisado por Victor qua 02/12, 16h23"><b>5 vídeos<span class="ver"> · v5–v6</span></b><span class="ult">· Storytelling</span><span class="ctx"><span class="sg">· IA</span><span class="sg">· Camiseta Minimal</span><span class="sg">· Caimento</span><span class="sg">· Storytelling</span></span></div></td>
+<td role="cell" class="c-sit"><span class="sit">Entregue</span><span class="cu" style="--pc:#008844;--pt:#ffffff">COMPLETE</span></td>
+<td role="cell" class="c-prazo"><span class="pz">qua 02/12</span><small class="ent tarde" title="Entregue 1 dia depois do prazo">entregue qui 10h29 · <b class="mais-d">+1 d</b></small></td>
+<td role="cell" class="c-onde"><span class="q" title="Joana">Joana</span><span class="d" title="Demandante Victor"><span class="dl">Demandante Victor</span><span class="dc">Dem. Victor</span></span></td>
+<td role="cell" class="c-link"><a class="ir" href="https://pipeline-videos.marconi-reis.chatgpt.site/revisar/aeb25ba2-ab40-43f1-bc98-2759ebf95c6d" target="_blank" rel="noopener noreferrer" aria-label="Abrir a entrega de Iago">Entrega<svg width="9" height="9" viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M3 1.5h5.5V7M8.2 1.8 1.5 8.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></td>
+</tr>
+<tr role="row" class="e-entregue pz2 tem-link" id="concluido-17tr6jhdzev">
+<td role="cell" class="c-st"><i class="pt" role="img" aria-label="Entregue"></i></td>
+<td role="cell" class="c-mini"><span class="mini" style="--pc:#008844;--pt:#ffffff"><b aria-hidden="true">1v</b><img src="thumbs/1121a610e51a56f7.jpg" alt="Quadro de 1126-1231" width="36" height="48" decoding="async" onerror="this.remove()"></span></td>
+<td role="cell" class="c-peca"><div class="tt" title="[IA] Camiseta - Troca de Black para Perpétuo - 1126-1231 - B1 - H1">1126-1231</div><div class="dt" title="1 vídeo · v1 · IA · Camiseta · Troca de Black para Perpétuo"><b>1 vídeo<span class="ver"> · v1</span></b><span class="ult">· Troca de Black para Perpétuo</span><span class="ctx"><span class="sg">· IA</span><span class="sg">· Camiseta</span><span class="sg">· Troca de Black para Perpétuo</span></span></div></td>
+<td role="cell" class="c-sit"><span class="sit">Entregue</span><span class="cu" style="--pc:#008844;--pt:#ffffff">COMPLETE</span></td>
+<td role="cell" class="c-prazo"><span class="pz">qua 02/12</span><small class="ent">entregue qua 17h29</small></td>
+<td role="cell" class="c-onde"><span class="q" title="Marconi">Marconi</span><span class="d" title="Demandante Victor"><span class="dl">Demandante Victor</span><span class="dc">Dem. Victor</span></span></td>
+<td role="cell" class="c-link"><a class="ir" href="https://pipeline-videos.marconi-reis.chatgpt.site/revisar/0816e238-002d-4d02-8167-c971324e2564" target="_blank" rel="noopener noreferrer" aria-label="Abrir a entrega de 1126-1231">Entrega<svg width="9" height="9" viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M3 1.5h5.5V7M8.2 1.8 1.5 8.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></td>
+</tr>
+<tr role="row" class="e-entregue pz2 tem-link" id="concluido-17tr6jhdz5d">
+<td role="cell" class="c-st"><i class="pt" role="img" aria-label="Entregue"></i></td>
+<td role="cell" class="c-mini"><span class="mini" style="--pc:#008844;--pt:#ffffff"><b aria-hidden="true">1v</b><img src="thumbs/507c51aeb1184abd.jpg" alt="Quadro de 1126-1056" width="36" height="48" decoding="async" onerror="this.remove()"></span></td>
+<td role="cell" class="c-peca"><span class="anc" id="revisado-17tr6jhdz5d"></span><div class="tt" title="[IA] Camiseta - Troca de Black para Perpétuo - 1126-1056 - B1 - H1">1126-1056</div><div class="dt" title="1 vídeo · v1 · IA · Camiseta · Troca de Black para Perpétuo · revisado por Marconi qua 02/12, 16h09"><b>1 vídeo<span class="ver"> · v1</span></b><span class="ult">· Troca de Black para Perpétuo</span><span class="ctx"><span class="sg">· IA</span><span class="sg">· Camiseta</span><span class="sg">· Troca de Black para Perpétuo</span></span></div></td>
+<td role="cell" class="c-sit"><span class="sit">Entregue</span><span class="cu" style="--pc:#008844;--pt:#ffffff">COMPLETE</span></td>
+<td role="cell" class="c-prazo"><span class="pz">qua 02/12</span><small class="ent">entregue qua 17h29</small></td>
+<td role="cell" class="c-onde"><span class="q" title="Joana">Joana</span><span class="d" title="Editor e demandante"><span class="dl">Editor e demandante</span><span class="dc">Editor e dem.</span></span></td>
+<td role="cell" class="c-link"><a class="ir" href="https://pipeline-videos.marconi-reis.chatgpt.site/revisar/7a1c244b-8058-4288-a1fb-e6a273e5da26" target="_blank" rel="noopener noreferrer" aria-label="Abrir a entrega de 1126-1056">Entrega<svg width="9" height="9" viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M3 1.5h5.5V7M8.2 1.8 1.5 8.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></td>
+</tr>
+<tr role="row" class="e-entregue pz2 tem-link" id="concluido-17tr6jhdz65">
+<td role="cell" class="c-st"><i class="pt" role="img" aria-label="Entregue"></i></td>
+<td role="cell" class="c-mini"><span class="mini" style="--pc:#008844;--pt:#ffffff"><b aria-hidden="true">1v</b><img src="thumbs/02cd0fe5c8cdb534.jpg" alt="Quadro de 1026-2862" width="36" height="48" decoding="async" onerror="this.remove()"></span></td>
+<td role="cell" class="c-peca"><span class="anc" id="revisado-17tr6jhdz65"></span><div class="tt" title="[IA] Camiseta - Troca de Black para Perpétuo - 1026-2862 - B1 - H1">1026-2862</div><div class="dt" title="1 vídeo · v1 · IA · Camiseta · Troca de Black para Perpétuo · revisado por Marconi qua 02/12, 15h58"><b>1 vídeo<span class="ver"> · v1</span></b><span class="ult">· Troca de Black para Perpétuo</span><span class="ctx"><span class="sg">· IA</span><span class="sg">· Camiseta</span><span class="sg">· Troca de Black para Perpétuo</span></span></div></td>
+<td role="cell" class="c-sit"><span class="sit">Entregue</span><span class="cu" style="--pc:#008844;--pt:#ffffff">COMPLETE</span></td>
+<td role="cell" class="c-prazo"><span class="pz">qua 02/12</span><small class="ent">entregue qua 17h29</small></td>
+<td role="cell" class="c-onde"><span class="q" title="Joana">Joana</span><span class="d" title="Editor e demandante"><span class="dl">Editor e demandante</span><span class="dc">Editor e dem.</span></span></td>
+<td role="cell" class="c-link"><a class="ir" href="https://pipeline-videos.marconi-reis.chatgpt.site/revisar/f98350b3-0cd7-48f3-89f4-275da23553d3" target="_blank" rel="noopener noreferrer" aria-label="Abrir a entrega de 1026-2862">Entrega<svg width="9" height="9" viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M3 1.5h5.5V7M8.2 1.8 1.5 8.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></td>
+</tr>
+<tr role="row" class="e-entregue pz2 tem-link" id="concluido-17tr6jhdz4t">
+<td role="cell" class="c-st"><i class="pt" role="img" aria-label="Entregue"></i></td>
+<td role="cell" class="c-mini"><span class="mini" style="--pc:#008844;--pt:#ffffff"><b aria-hidden="true">1v</b><img src="thumbs/a566fbb68f680621.jpg" alt="Quadro de 1026-2649" width="36" height="48" decoding="async" onerror="this.remove()"></span></td>
+<td role="cell" class="c-peca"><span class="anc" id="revisado-17tr6jhdz4t"></span><div class="tt" title="[IA] Camiseta - Troca de Black para Perpétuo - 1026-2649 - B1 - H1">1026-2649</div><div class="dt" title="1 vídeo · v1 · IA · Camiseta · Troca de Black para Perpétuo · revisado por Marconi qua 02/12, 16h01"><b>1 vídeo<span class="ver"> · v1</span></b><span class="ult">· Troca de Black para Perpétuo</span><span class="ctx"><span class="sg">· IA</span><span class="sg">· Camiseta</span><span class="sg">· Troca de Black para Perpétuo</span></span></div></td>
+<td role="cell" class="c-sit"><span class="sit">Entregue</span><span class="cu" style="--pc:#008844;--pt:#ffffff">COMPLETE</span></td>
+<td role="cell" class="c-prazo"><span class="pz">qua 02/12</span><small class="ent">entregue qua 17h29</small></td>
+<td role="cell" class="c-onde"><span class="q" title="Joana">Joana</span><span class="d" title="Editor e demandante"><span class="dl">Editor e demandante</span><span class="dc">Editor e dem.</span></span></td>
+<td role="cell" class="c-link"><a class="ir" href="https://pipeline-videos.marconi-reis.chatgpt.site/revisar/237552d9-573e-40bb-852d-c258b670a39f" target="_blank" rel="noopener noreferrer" aria-label="Abrir a entrega de 1026-2649">Entrega<svg width="9" height="9" viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M3 1.5h5.5V7M8.2 1.8 1.5 8.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></td>
+</tr>
+<tr role="row" class="e-entregue pz2 tem-link" id="concluido-17tr6jhdzbd">
+<td role="cell" class="c-st"><i class="pt" role="img" aria-label="Entregue"></i></td>
+<td role="cell" class="c-mini"><span class="mini" style="--pc:#008844;--pt:#ffffff"><b aria-hidden="true">1v</b><img src="thumbs/aa35d3c93b339cf5.jpg" alt="Quadro de 1026-2106" width="36" height="48" decoding="async" onerror="this.remove()"></span></td>
+<td role="cell" class="c-peca"><span class="anc" id="revisado-17tr6jhdzbd"></span><div class="tt" title="[IA] Camiseta - Troca de Black para Perpétuo - 1026-2106 - B1 - H1">1026-2106</div><div class="dt" title="1 vídeo · v1 · IA · Camiseta · Troca de Black para Perpétuo · revisado por Marconi qua 02/12, 14h33"><b>1 vídeo<span class="ver"> · v1</span></b><span class="ult">· Troca de Black para Perpétuo</span><span class="ctx"><span class="sg">· IA</span><span class="sg">· Camiseta</span><span class="sg">· Troca de Black para Perpétuo</span></span></div></td>
+<td role="cell" class="c-sit"><span class="sit">Entregue</span><span class="cu" style="--pc:#008844;--pt:#ffffff">COMPLETE</span></td>
+<td role="cell" class="c-prazo"><span class="pz">qua 02/12</span><small class="ent">entregue qua 17h29</small></td>
+<td role="cell" class="c-onde"><span class="q" title="Joana">Joana</span><span class="d" title="Demandante Victor"><span class="dl">Demandante Victor</span><span class="dc">Dem. Victor</span></span></td>
+<td role="cell" class="c-link"><a class="ir" href="https://pipeline-videos.marconi-reis.chatgpt.site/revisar/8b3af728-500b-403a-850a-48624e0e3db8" target="_blank" rel="noopener noreferrer" aria-label="Abrir a entrega de 1026-2106">Entrega<svg width="9" height="9" viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M3 1.5h5.5V7M8.2 1.8 1.5 8.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></td>
+</tr>
+<tr role="row" class="e-entregue pz2 tem-link" id="concluido-17tr6jhdzfp">
+<td role="cell" class="c-st"><i class="pt" role="img" aria-label="Entregue"></i></td>
+<td role="cell" class="c-mini"><span class="mini" style="--pc:#008844;--pt:#ffffff"><b aria-hidden="true">1v</b><img src="thumbs/b06d367fed9f6cd0.jpg" alt="Quadro de 1126-1357" width="36" height="48" decoding="async" onerror="this.remove()"></span></td>
+<td role="cell" class="c-peca"><div class="tt" title="[IA] Camiseta - Troca de Black para Perpétuo - 1126-1357 - B1 - H1">1126-1357</div><div class="dt" title="1 vídeo · v1 · IA · Camiseta · Troca de Black para Perpétuo"><b>1 vídeo<span class="ver"> · v1</span></b><span class="ult">· Troca de Black para Perpétuo</span><span class="ctx"><span class="sg">· IA</span><span class="sg">· Camiseta</span><span class="sg">· Troca de Black para Perpétuo</span></span></div></td>
+<td role="cell" class="c-sit"><span class="sit">Entregue</span><span class="cu" style="--pc:#008844;--pt:#ffffff">COMPLETE</span></td>
+<td role="cell" class="c-prazo"><span class="pz">qua 02/12</span><small class="ent">entregue qua 17h29</small></td>
+<td role="cell" class="c-onde"><span class="q" title="Marconi">Marconi</span><span class="d" title="Demandante Victor"><span class="dl">Demandante Victor</span><span class="dc">Dem. Victor</span></span></td>
+<td role="cell" class="c-link"><a class="ir" href="https://pipeline-videos.marconi-reis.chatgpt.site/revisar/b5448ce6-3bc3-4b6d-b9b7-d41b6b6482e8" target="_blank" rel="noopener noreferrer" aria-label="Abrir a entrega de 1126-1357">Entrega<svg width="9" height="9" viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M3 1.5h5.5V7M8.2 1.8 1.5 8.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></td>
+</tr>
+<tr role="row" class="e-entregue pz2 tem-link" id="concluido-17tr6jhdz69">
+<td role="cell" class="c-st"><i class="pt" role="img" aria-label="Entregue"></i></td>
+<td role="cell" class="c-mini"><span class="mini" style="--pc:#008844;--pt:#ffffff"><b aria-hidden="true">1v</b><img src="thumbs/8cd4eeb0cc1f986b.jpg" alt="Quadro de 1126-180" width="36" height="48" decoding="async" onerror="this.remove()"></span></td>
+<td role="cell" class="c-peca"><span class="anc" id="revisado-17tr6jhdz69"></span><div class="tt" title="[IA] Camiseta - Troca de Black para Perpétuo - 1126-180 - B1 - H1">1126-180</div><div class="dt" title="1 vídeo · v1 · IA · Camiseta · Troca de Black para Perpétuo · revisado por Marconi qua 02/12, 15h53"><b>1 vídeo<span class="ver"> · v1</span></b><span class="ult">· Troca de Black para Perpétuo</span><span class="ctx"><span class="sg">· IA</span><span class="sg">· Camiseta</span><span class="sg">· Troca de Black para Perpétuo</span></span></div></td>
+<td role="cell" class="c-sit"><span class="sit">Entregue</span><span class="cu" style="--pc:#008844;--pt:#ffffff">COMPLETE</span></td>
+<td role="cell" class="c-prazo"><span class="pz">qua 02/12</span><small class="ent">entregue qua 17h29</small></td>
+<td role="cell" class="c-onde"><span class="q" title="Joana">Joana</span><span class="d" title="Editor e demandante"><span class="dl">Editor e demandante</span><span class="dc">Editor e dem.</span></span></td>
+<td role="cell" class="c-link"><a class="ir" href="https://pipeline-videos.marconi-reis.chatgpt.site/revisar/2657c207-6482-4b47-9670-6c7c596595be" target="_blank" rel="noopener noreferrer" aria-label="Abrir a entrega de 1126-180">Entrega<svg width="9" height="9" viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M3 1.5h5.5V7M8.2 1.8 1.5 8.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></td>
+</tr>
+<tr role="row" class="e-entregue pz2 tem-link" id="concluido-17tr6jhdz5a">
+<td role="cell" class="c-st"><i class="pt" role="img" aria-label="Entregue"></i></td>
+<td role="cell" class="c-mini"><span class="mini" style="--pc:#008844;--pt:#ffffff"><b aria-hidden="true">1v</b><img src="thumbs/abf6b6f84fcc3410.jpg" alt="Quadro de 1126-662" width="36" height="48" decoding="async" onerror="this.remove()"></span></td>
+<td role="cell" class="c-peca"><span class="anc" id="revisado-17tr6jhdz5a"></span><div class="tt" title="[IA] Camiseta - Troca de Black para Perpétuo - 1126-662 - B1 - H1">1126-662</div><div class="dt" title="1 vídeo · v1 · IA · Camiseta · Troca de Black para Perpétuo · revisado por Marconi qua 02/12, 16h54"><b>1 vídeo<span class="ver"> · v1</span></b><span class="ult">· Troca de Black para Perpétuo</span><span class="ctx"><span class="sg">· IA</span><span class="sg">· Camiseta</span><span class="sg">· Troca de Black para Perpétuo</span></span></div></td>
+<td role="cell" class="c-sit"><span class="sit">Entregue</span><span class="cu" style="--pc:#008844;--pt:#ffffff">COMPLETE</span></td>
+<td role="cell" class="c-prazo"><span class="pz">qua 02/12</span><small class="ent">entregue qua 17h29</small></td>
+<td role="cell" class="c-onde"><span class="q" title="Joana">Joana</span><span class="d" title="Demandante Victor"><span class="dl">Demandante Victor</span><span class="dc">Dem. Victor</span></span></td>
+<td role="cell" class="c-link"><a class="ir" href="https://pipeline-videos.marconi-reis.chatgpt.site/revisar/209852eb-754b-4258-bdaf-77b65ab26689" target="_blank" rel="noopener noreferrer" aria-label="Abrir a entrega de 1126-662">Entrega<svg width="9" height="9" viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M3 1.5h5.5V7M8.2 1.8 1.5 8.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></td>
+</tr>
+<tr role="row" class="e-entregue pz2 tem-link" id="concluido-17tr6jhdz4w">
+<td role="cell" class="c-st"><i class="pt" role="img" aria-label="Entregue"></i></td>
+<td role="cell" class="c-mini"><span class="mini" style="--pc:#008844;--pt:#ffffff"><b aria-hidden="true">1v</b><img src="thumbs/1e1e2ad57469308c.jpg" alt="Quadro de 1126-761" width="36" height="48" decoding="async" onerror="this.remove()"></span></td>
+<td role="cell" class="c-peca"><span class="anc" id="revisado-17tr6jhdz4w"></span><div class="tt" title="[IA] Camiseta - Troca de Black para Perpétuo - 1126-761 - B1 - H1">1126-761</div><div class="dt" title="1 vídeo · v1 · IA · Camiseta · Troca de Black para Perpétuo · revisado por Marconi qua 02/12, 16h05"><b>1 vídeo<span class="ver"> · v1</span></b><span class="ult">· Troca de Black para Perpétuo</span><span class="ctx"><span class="sg">· IA</span><span class="sg">· Camiseta</span><span class="sg">· Troca de Black para Perpétuo</span></span></div></td>
+<td role="cell" class="c-sit"><span class="sit">Entregue</span><span class="cu" style="--pc:#008844;--pt:#ffffff">COMPLETE</span></td>
+<td role="cell" class="c-prazo"><span class="pz">qua 02/12</span><small class="ent">entregue qua 17h29</small></td>
+<td role="cell" class="c-onde"><span class="q" title="Joana">Joana</span><span class="d" title="Editor e demandante"><span class="dl">Editor e demandante</span><span class="dc">Editor e dem.</span></span></td>
+<td role="cell" class="c-link"><a class="ir" href="https://pipeline-videos.marconi-reis.chatgpt.site/revisar/fd5f20e1-b2a3-4d58-9cf2-f8997c024346" target="_blank" rel="noopener noreferrer" aria-label="Abrir a entrega de 1126-761">Entrega<svg width="9" height="9" viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M3 1.5h5.5V7M8.2 1.8 1.5 8.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></td>
+</tr>
+<tr role="row" class="e-entregue pz2 tem-link" id="concluido-17tr6jhdz55">
+<td role="cell" class="c-st"><i class="pt" role="img" aria-label="Entregue"></i></td>
+<td role="cell" class="c-mini"><span class="mini" style="--pc:#008844;--pt:#ffffff"><b aria-hidden="true">1v</b><img src="thumbs/032667e590d195ba.jpg" alt="Quadro de 1126-830" width="36" height="48" decoding="async" onerror="this.remove()"></span></td>
+<td role="cell" class="c-peca"><span class="anc" id="revisado-17tr6jhdz55"></span><div class="tt" title="[IA] Camiseta - Troca de Black para Perpétuo - 1126-830 - B1 - H1">1126-830</div><div class="dt" title="1 vídeo · v1 · IA · Camiseta · Troca de Black para Perpétuo · revisado por Marconi qua 02/12, 15h56"><b>1 vídeo<span class="ver"> · v1</span></b><span class="ult">· Troca de Black para Perpétuo</span><span class="ctx"><span class="sg">· IA</span><span class="sg">· Camiseta</span><span class="sg">· Troca de Black para Perpétuo</span></span></div></td>
+<td role="cell" class="c-sit"><span class="sit">Entregue</span><span class="cu" style="--pc:#008844;--pt:#ffffff">COMPLETE</span></td>
+<td role="cell" class="c-prazo"><span class="pz">qua 02/12</span><small class="ent">entregue qua 17h29</small></td>
+<td role="cell" class="c-onde"><span class="q" title="Joana">Joana</span><span class="d" title="Editor e demandante"><span class="dl">Editor e demandante</span><span class="dc">Editor e dem.</span></span></td>
+<td role="cell" class="c-link"><a class="ir" href="https://pipeline-videos.marconi-reis.chatgpt.site/revisar/5690fbaf-3198-46cf-a979-e6443eb92c97" target="_blank" rel="noopener noreferrer" aria-label="Abrir a entrega de 1126-830">Entrega<svg width="9" height="9" viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M3 1.5h5.5V7M8.2 1.8 1.5 8.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></td>
+</tr>
+<tr role="row" class="e-entregue pz2 tem-link" id="concluido-17tr6jhdz4g">
+<td role="cell" class="c-st"><i class="pt" role="img" aria-label="Entregue"></i></td>
+<td role="cell" class="c-mini"><span class="mini" style="--pc:#008844;--pt:#ffffff"><b aria-hidden="true">1v</b><img src="thumbs/056ec46856a21483.jpg" alt="Quadro de 1126-952" width="36" height="48" decoding="async" onerror="this.remove()"></span></td>
+<td role="cell" class="c-peca"><span class="anc" id="revisado-17tr6jhdz4g"></span><div class="tt" title="[IA] Camiseta - Troca de Black para Perpétuo - 1126-952 - B1 - H1">1126-952</div><div class="dt" title="1 vídeo · v1 · IA · Camiseta · Troca de Black para Perpétuo · revisado por Marconi qua 02/12, 16h45"><b>1 vídeo<span class="ver"> · v1</span></b><span class="ult">· Troca de Black para Perpétuo</span><span class="ctx"><span class="sg">· IA</span><span class="sg">· Camiseta</span><span class="sg">· Troca de Black para Perpétuo</span></span></div></td>
+<td role="cell" class="c-sit"><span class="sit">Entregue</span><span class="cu" style="--pc:#008844;--pt:#ffffff">COMPLETE</span></td>
+<td role="cell" class="c-prazo"><span class="pz">qua 02/12</span><small class="ent">entregue qua 17h29</small></td>
+<td role="cell" class="c-onde"><span class="q" title="Joana">Joana</span><span class="d" title="Editor e demandante"><span class="dl">Editor e demandante</span><span class="dc">Editor e dem.</span></span></td>
+<td role="cell" class="c-link"><a class="ir" href="https://pipeline-videos.marconi-reis.chatgpt.site/revisar/14bab6c2-afdc-47c3-b1f7-05bbeb3f58ce" target="_blank" rel="noopener noreferrer" aria-label="Abrir a entrega de 1126-952">Entrega<svg width="9" height="9" viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M3 1.5h5.5V7M8.2 1.8 1.5 8.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></td>
+</tr>
+<tr role="row" class="e-entregue pz2 tem-link" id="concluido-17tr6jhdzeb">
+<td role="cell" class="c-st"><i class="pt" role="img" aria-label="Entregue"></i></td>
+<td role="cell" class="c-mini"><span class="mini" style="--pc:#008844;--pt:#ffffff"><b aria-hidden="true">1v</b><img src="thumbs/1804c6e6ed560115.jpg" alt="Quadro de 1026-2273" width="36" height="48" decoding="async" onerror="this.remove()"></span></td>
+<td role="cell" class="c-peca"><div class="tt" title="[IA] Camiseta - Troca de Black para Perpétuo - 1026-2273 - B1 - H1">1026-2273</div><div class="dt" title="1 vídeo · v1 · IA · Camiseta · Troca de Black para Perpétuo"><b>1 vídeo<span class="ver"> · v1</span></b><span class="ult">· Troca de Black para Perpétuo</span><span class="ctx"><span class="sg">· IA</span><span class="sg">· Camiseta</span><span class="sg">· Troca de Black para Perpétuo</span></span></div></td>
+<td role="cell" class="c-sit"><span class="sit">Entregue</span><span class="cu" style="--pc:#008844;--pt:#ffffff">COMPLETE</span></td>
+<td role="cell" class="c-prazo"><span class="pz">qua 02/12</span><small class="ent">entregue qua 17h23</small></td>
+<td role="cell" class="c-onde"><span class="q" title="Marconi">Marconi</span><span class="d" title="Demandante Victor"><span class="dl">Demandante Victor</span><span class="dc">Dem. Victor</span></span></td>
+<td role="cell" class="c-link"><a class="ir" href="https://pipeline-videos.marconi-reis.chatgpt.site/revisar/db80b2bc-fd15-4164-9b2b-43bcfc3e632f" target="_blank" rel="noopener noreferrer" aria-label="Abrir a entrega de 1026-2273">Entrega<svg width="9" height="9" viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M3 1.5h5.5V7M8.2 1.8 1.5 8.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></td>
+</tr>
+<tr role="row" class="e-entregue pz2 tem-link" id="concluido-17tr6jhdzdn">
+<td role="cell" class="c-st"><i class="pt" role="img" aria-label="Entregue"></i></td>
+<td role="cell" class="c-mini"><span class="mini" style="--pc:#008844;--pt:#ffffff"><b aria-hidden="true">1v</b><img src="thumbs/e7d6f480b148b8f8.jpg" alt="Quadro de 1026-2701" width="36" height="48" decoding="async" onerror="this.remove()"></span></td>
+<td role="cell" class="c-peca"><div class="tt" title="[IA] Camiseta - Troca de Black para Perpétuo - 1026-2701 - B1 - H1">1026-2701</div><div class="dt" title="1 vídeo · v1 · IA · Camiseta · Troca de Black para Perpétuo"><b>1 vídeo<span class="ver"> · v1</span></b><span class="ult">· Troca de Black para Perpétuo</span><span class="ctx"><span class="sg">· IA</span><span class="sg">· Camiseta</span><span class="sg">· Troca de Black para Perpétuo</span></span></div></td>
+<td role="cell" class="c-sit"><span class="sit">Entregue</span><span class="cu" style="--pc:#008844;--pt:#ffffff">COMPLETE</span></td>
+<td role="cell" class="c-prazo"><span class="pz">qua 02/12</span><small class="ent">entregue qua 17h23</small></td>
+<td role="cell" class="c-onde"><span class="q" title="Marconi">Marconi</span><span class="d" title="Demandante Victor"><span class="dl">Demandante Victor</span><span class="dc">Dem. Victor</span></span></td>
+<td role="cell" class="c-link"><a class="ir" href="https://pipeline-videos.marconi-reis.chatgpt.site/revisar/2ff2ca47-9d1a-4957-85ee-e24677b5699a" target="_blank" rel="noopener noreferrer" aria-label="Abrir a entrega de 1026-2701">Entrega<svg width="9" height="9" viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M3 1.5h5.5V7M8.2 1.8 1.5 8.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></td>
+</tr>
+<tr role="row" class="e-entregue pz2 tem-link" id="concluido-17tr6jhdzcz">
+<td role="cell" class="c-st"><i class="pt" role="img" aria-label="Entregue"></i></td>
+<td role="cell" class="c-mini"><span class="mini" style="--pc:#008844;--pt:#ffffff"><b aria-hidden="true">1v</b><img src="thumbs/8e25ee0a18a9f97d.jpg" alt="Quadro de 1026-2167" width="36" height="48" decoding="async" onerror="this.remove()"></span></td>
+<td role="cell" class="c-peca"><span class="anc" id="revisado-17tr6jhdzcz"></span><div class="tt" title="[IA] Camiseta - Troca de Black para Perpétuo - 1026-2167 - B1 - H1">1026-2167</div><div class="dt" title="1 vídeo · v1 · IA · Camiseta · Troca de Black para Perpétuo · revisado por Marconi qua 02/12, 14h03"><b>1 vídeo<span class="ver"> · v1</span></b><span class="ult">· Troca de Black para Perpétuo</span><span class="ctx"><span class="sg">· IA</span><span class="sg">· Camiseta</span><span class="sg">· Troca de Black para Perpétuo</span></span></div></td>
+<td role="cell" class="c-sit"><span class="sit">Entregue</span><span class="cu" style="--pc:#008844;--pt:#ffffff">COMPLETE</span></td>
+<td role="cell" class="c-prazo"><span class="pz">qua 02/12</span><small class="ent">entregue qua 17h23</small></td>
+<td role="cell" class="c-onde"><span class="q" title="Marconi">Marconi</span><span class="d" title="Demandante Victor"><span class="dl">Demandante Victor</span><span class="dc">Dem. Victor</span></span></td>
+<td role="cell" class="c-link"><a class="ir" href="https://pipeline-videos.marconi-reis.chatgpt.site/revisar/d4a3ef95-e8ee-499d-abee-ded431dd8f1b" target="_blank" rel="noopener noreferrer" aria-label="Abrir a entrega de 1026-2167">Entrega<svg width="9" height="9" viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M3 1.5h5.5V7M8.2 1.8 1.5 8.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></td>
+</tr>
+<tr role="row" class="e-entregue pz2 tem-link" id="concluido-17tr6jhdzcw">
+<td role="cell" class="c-st"><i class="pt" role="img" aria-label="Entregue"></i></td>
+<td role="cell" class="c-mini"><span class="mini" style="--pc:#008844;--pt:#ffffff"><b aria-hidden="true">1v</b><img src="thumbs/8e4a3d4aaa2e0e88.jpg" alt="Quadro de 1026-2056" width="36" height="48" decoding="async" onerror="this.remove()"></span></td>
+<td role="cell" class="c-peca"><div class="tt" title="[IA] Camiseta - Troca de Black para Perpétuo - 1026-2056 - B1 - H1">1026-2056</div><div class="dt" title="1 vídeo · v1 · IA · Camiseta · Troca de Black para Perpétuo"><b>1 vídeo<span class="ver"> · v1</span></b><span class="ult">· Troca de Black para Perpétuo</span><span class="ctx"><span class="sg">· IA</span><span class="sg">· Camiseta</span><span class="sg">· Troca de Black para Perpétuo</span></span></div></td>
+<td role="cell" class="c-sit"><span class="sit">Entregue</span><span class="cu" style="--pc:#008844;--pt:#ffffff">COMPLETE</span></td>
+<td role="cell" class="c-prazo"><span class="pz">qua 02/12</span><small class="ent">entregue qua 17h23</small></td>
+<td role="cell" class="c-onde"><span class="q" title="Joana">Joana</span><span class="d" title="Editor e demandante"><span class="dl">Editor e demandante</span><span class="dc">Editor e dem.</span></span></td>
+<td role="cell" class="c-link"><a class="ir" href="https://pipeline-videos.marconi-reis.chatgpt.site/revisar/d98ba29a-6ff3-4436-a516-eb023c6e26af" target="_blank" rel="noopener noreferrer" aria-label="Abrir a entrega de 1026-2056">Entrega<svg width="9" height="9" viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M3 1.5h5.5V7M8.2 1.8 1.5 8.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></td>
+</tr>
+<tr role="row" class="e-entregue pz2 tem-link" id="concluido-17tr6jhdzc4">
+<td role="cell" class="c-st"><i class="pt" role="img" aria-label="Entregue"></i></td>
+<td role="cell" class="c-mini"><span class="mini" style="--pc:#008844;--pt:#ffffff"><b aria-hidden="true">1v</b><img src="thumbs/a701cdac713bb06c.jpg" alt="Quadro de 1026-2726" width="36" height="48" decoding="async" onerror="this.remove()"></span></td>
+<td role="cell" class="c-peca"><span class="anc" id="revisado-17tr6jhdzc4"></span><div class="tt" title="[IA] Camiseta - Troca de Black para Perpétuo - 1026-2726 - B1 - H1">1026-2726</div><div class="dt" title="1 vídeo · v1 · IA · Camiseta · Troca de Black para Perpétuo · revisado por Marconi qua 02/12, 14h04"><b>1 vídeo<span class="ver"> · v1</span></b><span class="ult">· Troca de Black para Perpétuo</span><span class="ctx"><span class="sg">· IA</span><span class="sg">· Camiseta</span><span class="sg">· Troca de Black para Perpétuo</span></span></div></td>
+<td role="cell" class="c-sit"><span class="sit">Entregue</span><span class="cu" style="--pc:#008844;--pt:#ffffff">COMPLETE</span></td>
+<td role="cell" class="c-prazo"><span class="pz">qua 02/12</span><small class="ent">entregue qua 17h23</small></td>
+<td role="cell" class="c-onde"><span class="q" title="Marconi">Marconi</span><span class="d" title="Demandante Victor"><span class="dl">Demandante Victor</span><span class="dc">Dem. Victor</span></span></td>
+<td role="cell" class="c-link"><a class="ir" href="https://pipeline-videos.marconi-reis.chatgpt.site/revisar/f9233dbc-730c-4495-9442-5d2b0078a898" target="_blank" rel="noopener noreferrer" aria-label="Abrir a entrega de 1026-2726">Entrega<svg width="9" height="9" viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M3 1.5h5.5V7M8.2 1.8 1.5 8.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></td>
+</tr>
+<tr role="row" class="e-entregue pz2 tem-link" id="concluido-17tr6jhdzbh">
+<td role="cell" class="c-st"><i class="pt" role="img" aria-label="Entregue"></i></td>
+<td role="cell" class="c-mini"><span class="mini" style="--pc:#008844;--pt:#ffffff"><b aria-hidden="true">1v</b><img src="thumbs/05cbd52b56cc4db8.jpg" alt="Quadro de 1126-1005" width="36" height="48" decoding="async" onerror="this.remove()"></span></td>
+<td role="cell" class="c-peca"><span class="anc" id="revisado-17tr6jhdzbh"></span><div class="tt" title="[IA] Camiseta - Troca de Black para Perpétuo - 1126-1005 - B1 - H1">1126-1005</div><div class="dt" title="1 vídeo · v1 · IA · Camiseta · Troca de Black para Perpétuo · revisado por Marconi qua 02/12, 14h30"><b>1 vídeo<span class="ver"> · v1</span></b><span class="ult">· Troca de Black para Perpétuo</span><span class="ctx"><span class="sg">· IA</span><span class="sg">· Camiseta</span><span class="sg">· Troca de Black para Perpétuo</span></span></div></td>
+<td role="cell" class="c-sit"><span class="sit">Entregue</span><span class="cu" style="--pc:#008844;--pt:#ffffff">COMPLETE</span></td>
+<td role="cell" class="c-prazo"><span class="pz">qua 02/12</span><small class="ent">entregue qua 17h23</small></td>
+<td role="cell" class="c-onde"><span class="q" title="Marconi">Marconi</span><span class="d" title="Demandante ClickBot"><span class="dl">Demandante ClickBot</span><span class="dc">Dem. ClickBot</span></span></td>
+<td role="cell" class="c-link"><a class="ir" href="https://pipeline-videos.marconi-reis.chatgpt.site/revisar/36505096-203d-4af4-a950-0ea8ce048a4c" target="_blank" rel="noopener noreferrer" aria-label="Abrir a entrega de 1126-1005">Entrega<svg width="9" height="9" viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M3 1.5h5.5V7M8.2 1.8 1.5 8.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></td>
+</tr>
+<tr role="row" class="e-entregue pz2 tem-link" id="concluido-17tr6jhdzbb">
+<td role="cell" class="c-st"><i class="pt" role="img" aria-label="Entregue"></i></td>
+<td role="cell" class="c-mini"><span class="mini" style="--pc:#008844;--pt:#ffffff"><b aria-hidden="true">1v</b><img src="thumbs/a5a5a337fe25766f.jpg" alt="Quadro de 1126-887" width="36" height="48" decoding="async" onerror="this.remove()"></span></td>
+<td role="cell" class="c-peca"><span class="anc" id="revisado-17tr6jhdzbb"></span><div class="tt" title="[IA] Camiseta - Troca de Black para Perpétuo - 1126-887 - B1 - H1">1126-887</div><div class="dt" title="1 vídeo · v1 · IA · Camiseta · Troca de Black para Perpétuo · revisado por Marconi qua 02/12, 14h36"><b>1 vídeo<span class="ver"> · v1</span></b><span class="ult">· Troca de Black para Perpétuo</span><span class="ctx"><span class="sg">· IA</span><span class="sg">· Camiseta</span><span class="sg">· Troca de Black para Perpétuo</span></span></div></td>
+<td role="cell" class="c-sit"><span class="sit">Entregue</span><span class="cu" style="--pc:#008844;--pt:#ffffff">COMPLETE</span></td>
+<td role="cell" class="c-prazo"><span class="pz">qua 02/12</span><small class="ent">entregue qua 17h23</small></td>
+<td role="cell" class="c-onde"><span class="q" title="Marconi">Marconi</span><span class="d" title="Editor e demandante"><span class="dl">Editor e demandante</span><span class="dc">Editor e dem.</span></span></td>
+<td role="cell" class="c-link"><a class="ir" href="https://pipeline-videos.marconi-reis.chatgpt.site/revisar/bb0c28aa-2456-487d-b176-c73ab4c15003" target="_blank" rel="noopener noreferrer" aria-label="Abrir a entrega de 1126-887">Entrega<svg width="9" height="9" viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M3 1.5h5.5V7M8.2 1.8 1.5 8.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></td>
+</tr>
+<tr role="row" class="e-entregue pz2 tem-link" id="concluido-17tr6jhdz72">
+<td role="cell" class="c-st"><i class="pt" role="img" aria-label="Entregue"></i></td>
+<td role="cell" class="c-mini"><span class="mini" style="--pc:#008844;--pt:#ffffff"><b aria-hidden="true">1v</b><img src="thumbs/d25cc3c90ef57839.jpg" alt="Quadro de 1026-2161" width="36" height="48" decoding="async" onerror="this.remove()"></span></td>
+<td role="cell" class="c-peca"><span class="anc" id="revisado-17tr6jhdz72"></span><div class="tt" title="[IA] Camiseta - Troca de Black para Perpétuo - 1026-2161 - B1 - H1">1026-2161</div><div class="dt" title="1 vídeo · v1 · IA · Camiseta · Troca de Black para Perpétuo · revisado por Marconi qua 02/12, 15h41"><b>1 vídeo<span class="ver"> · v1</span></b><span class="ult">· Troca de Black para Perpétuo</span><span class="ctx"><span class="sg">· IA</span><span class="sg">· Camiseta</span><span class="sg">· Troca de Black para Perpétuo</span></span></div></td>
+<td role="cell" class="c-sit"><span class="sit">Entregue</span><span class="cu" style="--pc:#008844;--pt:#ffffff">COMPLETE</span></td>
+<td role="cell" class="c-prazo"><span class="pz">qua 02/12</span><small class="ent">entregue qua 17h23</small></td>
+<td role="cell" class="c-onde"><span class="q" title="Joana">Joana</span><span class="d" title="Demandante Victor"><span class="dl">Demandante Victor</span><span class="dc">Dem. Victor</span></span></td>
+<td role="cell" class="c-link"><a class="ir" href="https://pipeline-videos.marconi-reis.chatgpt.site/revisar/37e31763-f9b0-4a2a-830e-bf59ba68cafc" target="_blank" rel="noopener noreferrer" aria-label="Abrir a entrega de 1026-2161">Entrega<svg width="9" height="9" viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M3 1.5h5.5V7M8.2 1.8 1.5 8.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></td>
+</tr>
+<tr role="row" class="e-entregue pz2 tem-link" id="concluido-17tr6jhdz62">
+<td role="cell" class="c-st"><i class="pt" role="img" aria-label="Entregue"></i></td>
+<td role="cell" class="c-mini"><span class="mini" style="--pc:#008844;--pt:#ffffff"><b aria-hidden="true">1v</b><img src="thumbs/41e05711c31e0371.jpg" alt="Quadro de 1126-1006" width="36" height="48" decoding="async" onerror="this.remove()"></span></td>
+<td role="cell" class="c-peca"><div class="tt" title="[IA] Camiseta - Troca de Black para Perpétuo - 1126-1006 - B1 - H1">1126-1006</div><div class="dt" title="1 vídeo · v1 · IA · Camiseta · Troca de Black para Perpétuo"><b>1 vídeo<span class="ver"> · v1</span></b><span class="ult">· Troca de Black para Perpétuo</span><span class="ctx"><span class="sg">· IA</span><span class="sg">· Camiseta</span><span class="sg">· Troca de Black para Perpétuo</span></span></div></td>
+<td role="cell" class="c-sit"><span class="sit">Entregue</span><span class="cu" style="--pc:#008844;--pt:#ffffff">COMPLETE</span></td>
+<td role="cell" class="c-prazo"><span class="pz">qua 02/12</span><small class="ent">entregue qua 17h23</small></td>
+<td role="cell" class="c-onde"><span class="q" title="Marconi">Marconi</span><span class="d" title="Demandante Victor"><span class="dl">Demandante Victor</span><span class="dc">Dem. Victor</span></span></td>
+<td role="cell" class="c-link"><a class="ir" href="https://pipeline-videos.marconi-reis.chatgpt.site/revisar/0983b38b-cc8e-4354-ace1-327e12d9ef5b" target="_blank" rel="noopener noreferrer" aria-label="Abrir a entrega de 1126-1006">Entrega<svg width="9" height="9" viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M3 1.5h5.5V7M8.2 1.8 1.5 8.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></td>
+</tr>
+<tr role="row" class="e-entregue pz2 tem-link" id="concluido-17tr6jhdz5u">
+<td role="cell" class="c-st"><i class="pt" role="img" aria-label="Entregue"></i></td>
+<td role="cell" class="c-mini"><span class="mini" style="--pc:#008844;--pt:#ffffff"><b aria-hidden="true">1v</b><img src="thumbs/5e499db222ac0231.jpg" alt="Quadro de Hook 4" width="36" height="48" decoding="async" onerror="this.remove()"></span></td>
+<td role="cell" class="c-peca"><div class="tt" title="[IA] Camiseta - Troca de Black para Perpétuo - 1126-888 - B1 - Hook 4">Hook 4</div><div class="dt" title="1 vídeo · v1 · IA · Camiseta · Troca de Black para Perpétuo · 1126-888"><b>1 vídeo<span class="ver"> · v1</span></b><span class="ult">· 1126-888</span><span class="ctx"><span class="sg">· IA</span><span class="sg">· Camiseta</span><span class="sg">· Troca de Black para Perpétuo</span><span class="sg">· 1126-888</span></span></div></td>
+<td role="cell" class="c-sit"><span class="sit">Entregue</span><span class="cu" style="--pc:#008844;--pt:#ffffff">COMPLETE</span></td>
+<td role="cell" class="c-prazo"><span class="pz">qua 02/12</span><small class="ent">entregue qua 17h23</small></td>
+<td role="cell" class="c-onde"><span class="q" title="Marconi">Marconi</span><span class="d" title="Demandante ClickBot"><span class="dl">Demandante ClickBot</span><span class="dc">Dem. ClickBot</span></span></td>
+<td role="cell" class="c-link"><a class="ir" href="https://pipeline-videos.marconi-reis.chatgpt.site/revisar/b96bfe90-dc77-4fca-bb65-82dc07742cb8" target="_blank" rel="noopener noreferrer" aria-label="Abrir a entrega de Hook 4">Entrega<svg width="9" height="9" viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M3 1.5h5.5V7M8.2 1.8 1.5 8.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></td>
+</tr>
+<tr role="row" class="e-entregue pz2 tem-link" id="concluido-17tr6jhdgf7">
+<td role="cell" class="c-st"><i class="pt" role="img" aria-label="Entregue"></i></td>
+<td role="cell" class="c-mini"><span class="mini" style="--pc:#008844;--pt:#ffffff"><b aria-hidden="true">5v</b><img src="thumbs/ec3cc909fdd8e4c2.jpg" alt="Quadro de Desenho à Mão" width="36" height="48" decoding="async" onerror="this.remove()"></span></td>
+<td role="cell" class="c-peca"><span class="anc" id="revisado-17tr6jhdgf7"></span><div class="tt" title="[IA] Calça Jeans Minimal - Perpétuo - Country - Desenho à Mão - 1B - 5H">Desenho à Mão</div><div class="dt" title="5 vídeos · v3 · IA · Calça Jeans Minimal · Perpétuo · Country · revisado por Marconi qua 02/12, 14h08"><b>5 vídeos<span class="ver"> · v3</span></b><span class="ult">· Country</span><span class="ctx"><span class="sg">· IA</span><span class="sg">· Calça Jeans Minimal</span><span class="sg">· Perpétuo</span><span class="sg">· Country</span></span></div></td>
+<td role="cell" class="c-sit"><span class="sit">Entregue</span><span class="cu" style="--pc:#008844;--pt:#ffffff">COMPLETE</span></td>
+<td role="cell" class="c-prazo"><span class="pz">qua 02/12</span><small class="ent">entregue qua 17h23</small></td>
+<td role="cell" class="c-onde"><span class="q" title="Marconi">Marconi</span><span class="d" title="Demandante Victor"><span class="dl">Demandante Victor</span><span class="dc">Dem. Victor</span></span></td>
+<td role="cell" class="c-link"><a class="ir" href="https://pipeline-videos.marconi-reis.chatgpt.site/revisar/7c8a8271-5c5e-4736-91f8-5af2fa3dbf2c" target="_blank" rel="noopener noreferrer" aria-label="Abrir a entrega de Desenho à Mão">Entrega<svg width="9" height="9" viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M3 1.5h5.5V7M8.2 1.8 1.5 8.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></td>
+</tr>
+<tr role="row" class="e-entregue pz2 tem-link" id="concluido-17tr6jhdzfm">
+<td role="cell" class="c-st"><i class="pt" role="img" aria-label="Entregue"></i></td>
+<td role="cell" class="c-mini"><span class="mini" style="--pc:#008844;--pt:#ffffff"><b aria-hidden="true">1v</b><img src="thumbs/8e1630a9af7270c0.jpg" alt="Quadro de 1126-260" width="36" height="48" decoding="async" onerror="this.remove()"></span></td>
+<td role="cell" class="c-peca"><div class="tt" title="[IA] Camiseta - Troca de Black para Perpétuo - 1126-260 - B1 - H1">1126-260</div><div class="dt" title="1 vídeo · v1 · IA · Camiseta · Troca de Black para Perpétuo"><b>1 vídeo<span class="ver"> · v1</span></b><span class="ult">· Troca de Black para Perpétuo</span><span class="ctx"><span class="sg">· IA</span><span class="sg">· Camiseta</span><span class="sg">· Troca de Black para Perpétuo</span></span></div></td>
+<td role="cell" class="c-sit"><span class="sit">Entregue</span><span class="cu" style="--pc:#008844;--pt:#ffffff">COMPLETE</span></td>
+<td role="cell" class="c-prazo"><span class="pz">qua 02/12</span><small class="ent">entregue qua 17h23</small></td>
+<td role="cell" class="c-onde"><span class="q" title="Joana">Joana</span><span class="d" title="Demandante Victor"><span class="dl">Demandante Victor</span><span class="dc">Dem. Victor</span></span></td>
+<td role="cell" class="c-link"><a class="ir" href="https://pipeline-videos.marconi-reis.chatgpt.site/revisar/03bd54cc-4398-46d9-bd27-e8a4dc970c56" target="_blank" rel="noopener noreferrer" aria-label="Abrir a entrega de 1126-260">Entrega<svg width="9" height="9" viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M3 1.5h5.5V7M8.2 1.8 1.5 8.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></td>
+</tr>
+<tr role="row" class="e-entregue pz2 tem-link" id="concluido-17tr6jhdzf4">
+<td role="cell" class="c-st"><i class="pt" role="img" aria-label="Entregue"></i></td>
+<td role="cell" class="c-mini"><span class="mini" style="--pc:#008844;--pt:#ffffff"><b aria-hidden="true">1v</b><img src="thumbs/be31f24deea0011b.jpg" alt="Quadro de 1026-2196" width="36" height="48" decoding="async" onerror="this.remove()"></span></td>
+<td role="cell" class="c-peca"><div class="tt" title="[IA] Camiseta - Troca de Black para Perpétuo - 1026-2196 - B1 - H1">1026-2196</div><div class="dt" title="1 vídeo · v1 · IA · Camiseta · Troca de Black para Perpétuo"><b>1 vídeo<span class="ver"> · v1</span></b><span class="ult">· Troca de Black para Perpétuo</span><span class="ctx"><span class="sg">· IA</span><span class="sg">· Camiseta</span><span class="sg">· Troca de Black para Perpétuo</span></span></div></td>
+<td role="cell" class="c-sit"><span class="sit">Entregue</span><span class="cu" style="--pc:#008844;--pt:#ffffff">COMPLETE</span></td>
+<td role="cell" class="c-prazo"><span class="pz">qua 02/12</span><small class="ent">entregue qua 17h23</small></td>
+<td role="cell" class="c-onde"><span class="q" title="Marconi">Marconi</span><span class="d" title="Demandante Victor"><span class="dl">Demandante Victor</span><span class="dc">Dem. Victor</span></span></td>
+<td role="cell" class="c-link"><a class="ir" href="https://pipeline-videos.marconi-reis.chatgpt.site/revisar/2450ac33-6a3d-42e3-a2d4-6e8dd7a26f3b" target="_blank" rel="noopener noreferrer" aria-label="Abrir a entrega de 1026-2196">Entrega<svg width="9" height="9" viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M3 1.5h5.5V7M8.2 1.8 1.5 8.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></td>
+</tr>
+<tr role="row" class="e-entregue pz2 tem-link" id="concluido-17tr6jhdzer">
+<td role="cell" class="c-st"><i class="pt" role="img" aria-label="Entregue"></i></td>
+<td role="cell" class="c-mini"><span class="mini" style="--pc:#008844;--pt:#ffffff"><b aria-hidden="true">1v</b><img src="thumbs/a1e1ec83f52d9c6c.jpg" alt="Quadro de 1026-1974" width="36" height="48" decoding="async" onerror="this.remove()"></span></td>
+<td role="cell" class="c-peca"><div class="tt" title="[IA] Camiseta - Troca de Black para Perpétuo - 1026-1974 - B1 - H1">1026-1974</div><div class="dt" title="1 vídeo · v1 · IA · Camiseta · Troca de Black para Perpétuo"><b>1 vídeo<span class="ver"> · v1</span></b><span class="ult">· Troca de Black para Perpétuo</span><span class="ctx"><span class="sg">· IA</span><span class="sg">· Camiseta</span><span class="sg">· Troca de Black para Perpétuo</span></span></div></td>
+<td role="cell" class="c-sit"><span class="sit">Entregue</span><span class="cu" style="--pc:#008844;--pt:#ffffff">COMPLETE</span></td>
+<td role="cell" class="c-prazo"><span class="pz">qua 02/12</span><small class="ent">entregue qua 17h23</small></td>
+<td role="cell" class="c-onde"><span class="q" title="Marconi">Marconi</span><span class="d" title="Demandante Victor"><span class="dl">Demandante Victor</span><span class="dc">Dem. Victor</span></span></td>
+<td role="cell" class="c-link"><a class="ir" href="https://pipeline-videos.marconi-reis.chatgpt.site/revisar/8637b024-142f-4aca-a1bc-66f8675486d2" target="_blank" rel="noopener noreferrer" aria-label="Abrir a entrega de 1026-1974">Entrega<svg width="9" height="9" viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M3 1.5h5.5V7M8.2 1.8 1.5 8.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></td>
+</tr>
+<tr role="row" class="e-entregue pz2 tem-link" id="concluido-17tr6jhdzeg">
+<td role="cell" class="c-st"><i class="pt" role="img" aria-label="Entregue"></i></td>
+<td role="cell" class="c-mini"><span class="mini" style="--pc:#008844;--pt:#ffffff"><b aria-hidden="true">1v</b><img src="thumbs/6be8ffc01265dd8f.jpg" alt="Quadro de 1126-1339" width="36" height="48" decoding="async" onerror="this.remove()"></span></td>
+<td role="cell" class="c-peca"><div class="tt" title="[IA] Camiseta - Troca de Black para Perpétuo - 1126-1339 - B1 - H1">1126-1339</div><div class="dt" title="1 vídeo · v1 · IA · Camiseta · Troca de Black para Perpétuo"><b>1 vídeo<span class="ver"> · v1</span></b><span class="ult">· Troca de Black para Perpétuo</span><span class="ctx"><span class="sg">· IA</span><span class="sg">· Camiseta</span><span class="sg">· Troca de Black para Perpétuo</span></span></div></td>
+<td role="cell" class="c-sit"><span class="sit">Entregue</span><span class="cu" style="--pc:#008844;--pt:#ffffff">COMPLETE</span></td>
+<td role="cell" class="c-prazo"><span class="pz">qua 02/12</span><small class="ent">entregue qua 17h23</small></td>
+<td role="cell" class="c-onde"><span class="q" title="Joana">Joana</span><span class="d" title="Demandante Victor"><span class="dl">Demandante Victor</span><span class="dc">Dem. Victor</span></span></td>
+<td role="cell" class="c-link"><a class="ir" href="https://pipeline-videos.marconi-reis.chatgpt.site/revisar/a6d12ce7-5445-41bf-8ecf-077de7575d57" target="_blank" rel="noopener noreferrer" aria-label="Abrir a entrega de 1126-1339">Entrega<svg width="9" height="9" viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M3 1.5h5.5V7M8.2 1.8 1.5 8.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></td>
+</tr>
+<tr role="row" class="e-entregue pz2 tem-link" id="concluido-17tr6jhdze9">
+<td role="cell" class="c-st"><i class="pt" role="img" aria-label="Entregue"></i></td>
+<td role="cell" class="c-mini"><span class="mini" style="--pc:#008844;--pt:#ffffff"><b aria-hidden="true">1v</b><img src="thumbs/4e9cb5effdf129e0.jpg" alt="Quadro de 1126-1239" width="36" height="48" decoding="async" onerror="this.remove()"></span></td>
+<td role="cell" class="c-peca"><div class="tt" title="[IA] Camiseta - Troca de Black para Perpétuo - 1126-1239 - B1 - H1">1126-1239</div><div class="dt" title="1 vídeo · v1 · IA · Camiseta · Troca de Black para Perpétuo"><b>1 vídeo<span class="ver"> · v1</span></b><span class="ult">· Troca de Black para Perpétuo</span><span class="ctx"><span class="sg">· IA</span><span class="sg">· Camiseta</span><span class="sg">· Troca de Black para Perpétuo</span></span></div></td>
+<td role="cell" class="c-sit"><span class="sit">Entregue</span><span class="cu" style="--pc:#008844;--pt:#ffffff">COMPLETE</span></td>
+<td role="cell" class="c-prazo"><span class="pz">qua 02/12</span><small class="ent">entregue qua 17h23</small></td>
+<td role="cell" class="c-onde"><span class="q" title="Marconi">Marconi</span><span class="d" title="Demandante Victor"><span class="dl">Demandante Victor</span><span class="dc">Dem. Victor</span></span></td>
+<td role="cell" class="c-link"><a class="ir" href="https://pipeline-videos.marconi-reis.chatgpt.site/revisar/7d786d84-fc62-4d2a-9821-3f40e2b1c9de" target="_blank" rel="noopener noreferrer" aria-label="Abrir a entrega de 1126-1239">Entrega<svg width="9" height="9" viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M3 1.5h5.5V7M8.2 1.8 1.5 8.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></td>
+</tr>
+<tr role="row" class="e-entregue pz2 tem-link" id="concluido-17tr6jhdze1">
+<td role="cell" class="c-st"><i class="pt" role="img" aria-label="Entregue"></i></td>
+<td role="cell" class="c-mini"><span class="mini" style="--pc:#008844;--pt:#ffffff"><b aria-hidden="true">1v</b><img src="thumbs/3865b2e9dcbfb244.jpg" alt="Quadro de 1026-3204" width="36" height="48" decoding="async" onerror="this.remove()"></span></td>
+<td role="cell" class="c-peca"><div class="tt" title="[IA] Camiseta - Troca de Black para Perpétuo - 1026-3204 - B1 - H1">1026-3204</div><div class="dt" title="1 vídeo · v1 · IA · Camiseta · Troca de Black para Perpétuo"><b>1 vídeo<span class="ver"> · v1</span></b><span class="ult">· Troca de Black para Perpétuo</span><span class="ctx"><span class="sg">· IA</span><span class="sg">· Camiseta</span><span class="sg">· Troca de Black para Perpétuo</span></span></div></td>
+<td role="cell" class="c-sit"><span class="sit">Entregue</span><span class="cu" style="--pc:#008844;--pt:#ffffff">COMPLETE</span></td>
+<td role="cell" class="c-prazo"><span class="pz">qua 02/12</span><small class="ent">entregue qua 17h23</small></td>
+<td role="cell" class="c-onde"><span class="q" title="Marconi">Marconi</span><span class="d" title="Demandante Victor"><span class="dl">Demandante Victor</span><span class="dc">Dem. Victor</span></span></td>
+<td role="cell" class="c-link"><a class="ir" href="https://pipeline-videos.marconi-reis.chatgpt.site/revisar/23862b8d-db81-4dee-8f4e-63b4fd99555c" target="_blank" rel="noopener noreferrer" aria-label="Abrir a entrega de 1026-3204">Entrega<svg width="9" height="9" viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M3 1.5h5.5V7M8.2 1.8 1.5 8.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></td>
+</tr>
+<tr role="row" class="e-entregue pz2 tem-link" id="concluido-17tr6jhdzdf">
+<td role="cell" class="c-st"><i class="pt" role="img" aria-label="Entregue"></i></td>
+<td role="cell" class="c-mini"><span class="mini" style="--pc:#008844;--pt:#ffffff"><b aria-hidden="true">1v</b><img src="thumbs/82fb8a7e7ad805e8.jpg" alt="Quadro de 1126-1157" width="36" height="48" decoding="async" onerror="this.remove()"></span></td>
+<td role="cell" class="c-peca"><div class="tt" title="[IA] Camiseta - Troca de Black para Perpétuo - 1126-1157 - B1 - H1">1126-1157</div><div class="dt" title="1 vídeo · v1 · IA · Camiseta · Troca de Black para Perpétuo"><b>1 vídeo<span class="ver"> · v1</span></b><span class="ult">· Troca de Black para Perpétuo</span><span class="ctx"><span class="sg">· IA</span><span class="sg">· Camiseta</span><span class="sg">· Troca de Black para Perpétuo</span></span></div></td>
+<td role="cell" class="c-sit"><span class="sit">Entregue</span><span class="cu" style="--pc:#008844;--pt:#ffffff">COMPLETE</span></td>
+<td role="cell" class="c-prazo"><span class="pz">qua 02/12</span><small class="ent">entregue qua 17h23</small></td>
+<td role="cell" class="c-onde"><span class="q" title="Joana">Joana</span><span class="d" title="Demandante Victor"><span class="dl">Demandante Victor</span><span class="dc">Dem. Victor</span></span></td>
+<td role="cell" class="c-link"><a class="ir" href="https://pipeline-videos.marconi-reis.chatgpt.site/revisar/36c60c23-e93d-4916-85ea-a6645e154369" target="_blank" rel="noopener noreferrer" aria-label="Abrir a entrega de 1126-1157">Entrega<svg width="9" height="9" viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M3 1.5h5.5V7M8.2 1.8 1.5 8.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></td>
+</tr>
+<tr role="row" class="e-entregue pz2 tem-link" id="concluido-17tr6jhdzdb">
+<td role="cell" class="c-st"><i class="pt" role="img" aria-label="Entregue"></i></td>
+<td role="cell" class="c-mini"><span class="mini" style="--pc:#008844;--pt:#ffffff"><b aria-hidden="true">1v</b><img src="thumbs/0d755a6f7a581654.jpg" alt="Quadro de 1126-659" width="36" height="48" decoding="async" onerror="this.remove()"></span></td>
+<td role="cell" class="c-peca"><div class="tt" title="[IA] Camiseta - Troca de Black para Perpétuo - 1126-659 - B1 - H1">1126-659</div><div class="dt" title="1 vídeo · v2 · IA · Camiseta · Troca de Black para Perpétuo"><b>1 vídeo<span class="ver"> · v2</span></b><span class="ult">· Troca de Black para Perpétuo</span><span class="ctx"><span class="sg">· IA</span><span class="sg">· Camiseta</span><span class="sg">· Troca de Black para Perpétuo</span></span></div></td>
+<td role="cell" class="c-sit"><span class="sit">Entregue</span><span class="cu" style="--pc:#008844;--pt:#ffffff">COMPLETE</span></td>
+<td role="cell" class="c-prazo"><span class="pz">qua 02/12</span><small class="ent">entregue qua 17h23</small></td>
+<td role="cell" class="c-onde"><span class="q" title="Joana">Joana</span><span class="d" title="Demandante Victor"><span class="dl">Demandante Victor</span><span class="dc">Dem. Victor</span></span></td>
+<td role="cell" class="c-link"><a class="ir" href="https://pipeline-videos.marconi-reis.chatgpt.site/revisar/7030dc75-f0e6-47a5-aea7-30509ef8cff7" target="_blank" rel="noopener noreferrer" aria-label="Abrir a entrega de 1126-659">Entrega<svg width="9" height="9" viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M3 1.5h5.5V7M8.2 1.8 1.5 8.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></td>
+</tr>
+<tr role="row" class="e-entregue pz2 tem-link" id="concluido-17tr6jhdzd4">
+<td role="cell" class="c-st"><i class="pt" role="img" aria-label="Entregue"></i></td>
+<td role="cell" class="c-mini"><span class="mini" style="--pc:#008844;--pt:#ffffff"><b aria-hidden="true">1v</b><img src="thumbs/9cca52aafbbd7872.jpg" alt="Quadro de 1126-1110" width="36" height="48" decoding="async" onerror="this.remove()"></span></td>
+<td role="cell" class="c-peca"><div class="tt" title="[IA] Camiseta - Troca de Black para Perpétuo - 1126-1110 - B1 - H1">1126-1110</div><div class="dt" title="1 vídeo · v1 · IA · Camiseta · Troca de Black para Perpétuo"><b>1 vídeo<span class="ver"> · v1</span></b><span class="ult">· Troca de Black para Perpétuo</span><span class="ctx"><span class="sg">· IA</span><span class="sg">· Camiseta</span><span class="sg">· Troca de Black para Perpétuo</span></span></div></td>
+<td role="cell" class="c-sit"><span class="sit">Entregue</span><span class="cu" style="--pc:#008844;--pt:#ffffff">COMPLETE</span></td>
+<td role="cell" class="c-prazo"><span class="pz">qua 02/12</span><small class="ent">entregue qua 17h23</small></td>
+<td role="cell" class="c-onde"><span class="q" title="Marconi">Marconi</span><span class="d" title="Demandante Victor"><span class="dl">Demandante Victor</span><span class="dc">Dem. Victor</span></span></td>
+<td role="cell" class="c-link"><a class="ir" href="https://pipeline-videos.marconi-reis.chatgpt.site/revisar/f4080e97-0ea2-4cfa-a094-865eaade6fd6" target="_blank" rel="noopener noreferrer" aria-label="Abrir a entrega de 1126-1110">Entrega<svg width="9" height="9" viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M3 1.5h5.5V7M8.2 1.8 1.5 8.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></td>
+</tr>
+<tr role="row" class="e-entregue pz2 tem-link" id="concluido-17tr6jhdzd2">
+<td role="cell" class="c-st"><i class="pt" role="img" aria-label="Entregue"></i></td>
+<td role="cell" class="c-mini"><span class="mini" style="--pc:#008844;--pt:#ffffff"><b aria-hidden="true">1v</b><img src="thumbs/09329a7c9ba7550d.jpg" alt="Quadro de 1126-667" width="36" height="48" decoding="async" onerror="this.remove()"></span></td>
+<td role="cell" class="c-peca"><div class="tt" title="[IA] Camiseta - Troca de Black para Perpétuo - 1126-667 - B1 - H1">1126-667</div><div class="dt" title="1 vídeo · v1 · IA · Camiseta · Troca de Black para Perpétuo"><b>1 vídeo<span class="ver"> · v1</span></b><span class="ult">· Troca de Black para Perpétuo</span><span class="ctx"><span class="sg">· IA</span><span class="sg">· Camiseta</span><span class="sg">· Troca de Black para Perpétuo</span></span></div></td>
+<td role="cell" class="c-sit"><span class="sit">Entregue</span><span class="cu" style="--pc:#008844;--pt:#ffffff">COMPLETE</span></td>
+<td role="cell" class="c-prazo"><span class="pz">qua 02/12</span><small class="ent">entregue qua 17h23</small></td>
+<td role="cell" class="c-onde"><span class="q" title="Joana">Joana</span><span class="d" title="Editor e demandante"><span class="dl">Editor e demandante</span><span class="dc">Editor e dem.</span></span></td>
+<td role="cell" class="c-link"><a class="ir" href="https://pipeline-videos.marconi-reis.chatgpt.site/revisar/dbcb7fcc-e056-4472-8a07-d347a9a39b2a" target="_blank" rel="noopener noreferrer" aria-label="Abrir a entrega de 1126-667">Entrega<svg width="9" height="9" viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M3 1.5h5.5V7M8.2 1.8 1.5 8.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></td>
+</tr>
+<tr role="row" class="e-entregue pz2 tem-link" id="concluido-17tr6jhdzcq">
+<td role="cell" class="c-st"><i class="pt" role="img" aria-label="Entregue"></i></td>
+<td role="cell" class="c-mini"><span class="mini" style="--pc:#008844;--pt:#ffffff"><b aria-hidden="true">1v</b><img src="thumbs/ed6c66799442a18a.jpg" alt="Quadro de 1126-631" width="36" height="48" decoding="async" onerror="this.remove()"></span></td>
+<td role="cell" class="c-peca"><div class="tt" title="[IA] Camiseta - Troca de Black para Perpétuo - 1126-631 - B1 - H1">1126-631</div><div class="dt" title="1 vídeo · v1 · IA · Camiseta · Troca de Black para Perpétuo"><b>1 vídeo<span class="ver"> · v1</span></b><span class="ult">· Troca de Black para Perpétuo</span><span class="ctx"><span class="sg">· IA</span><span class="sg">· Camiseta</span><span class="sg">· Troca de Black para Perpétuo</span></span></div></td>
+<td role="cell" class="c-sit"><span class="sit">Entregue</span><span class="cu" style="--pc:#008844;--pt:#ffffff">COMPLETE</span></td>
+<td role="cell" class="c-prazo"><span class="pz">qua 02/12</span><small class="ent">entregue qua 17h23</small></td>
+<td role="cell" class="c-onde"><span class="q" title="Joana">Joana</span><span class="d" title="Editor e demandante"><span class="dl">Editor e demandante</span><span class="dc">Editor e dem.</span></span></td>
+<td role="cell" class="c-link"><a class="ir" href="https://pipeline-videos.marconi-reis.chatgpt.site/revisar/885895f4-7bda-4929-907a-98b562d8caeb" target="_blank" rel="noopener noreferrer" aria-label="Abrir a entrega de 1126-631">Entrega<svg width="9" height="9" viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M3 1.5h5.5V7M8.2 1.8 1.5 8.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></td>
+</tr>
+<tr role="row" class="e-entregue pz2 tem-link" id="concluido-17tr6jhdzcm">
+<td role="cell" class="c-st"><i class="pt" role="img" aria-label="Entregue"></i></td>
+<td role="cell" class="c-mini"><span class="mini" style="--pc:#008844;--pt:#ffffff"><b aria-hidden="true">1v</b><img src="thumbs/0d7903c348eb292a.jpg" alt="Quadro de 1126-846" width="36" height="48" decoding="async" onerror="this.remove()"></span></td>
+<td role="cell" class="c-peca"><div class="tt" title="[IA] Camiseta - Troca de Black para Perpétuo - 1126-846 - B1 - H1">1126-846</div><div class="dt" title="1 vídeo · v1 · IA · Camiseta · Troca de Black para Perpétuo"><b>1 vídeo<span class="ver"> · v1</span></b><span class="ult">· Troca de Black para Perpétuo</span><span class="ctx"><span class="sg">· IA</span><span class="sg">· Camiseta</span><span class="sg">· Troca de Black para Perpétuo</span></span></div></td>
+<td role="cell" class="c-sit"><span class="sit">Entregue</span><span class="cu" style="--pc:#008844;--pt:#ffffff">COMPLETE</span></td>
+<td role="cell" class="c-prazo"><span class="pz">qua 02/12</span><small class="ent">entregue qua 17h23</small></td>
+<td role="cell" class="c-onde"><span class="q" title="Joana">Joana</span><span class="d" title="Editor e demandante"><span class="dl">Editor e demandante</span><span class="dc">Editor e dem.</span></span></td>
+<td role="cell" class="c-link"><a class="ir" href="https://pipeline-videos.marconi-reis.chatgpt.site/revisar/5b7b05b8-51e8-4ba1-b626-1ba37f84ab9c" target="_blank" rel="noopener noreferrer" aria-label="Abrir a entrega de 1126-846">Entrega<svg width="9" height="9" viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M3 1.5h5.5V7M8.2 1.8 1.5 8.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></td>
+</tr>
+<tr role="row" class="e-entregue pz2 tem-link" id="concluido-17tr6jhdzcg">
+<td role="cell" class="c-st"><i class="pt" role="img" aria-label="Entregue"></i></td>
+<td role="cell" class="c-mini"><span class="mini" style="--pc:#008844;--pt:#ffffff"><b aria-hidden="true">1v</b><img src="thumbs/24cb396c8cdd3ed0.jpg" alt="Quadro de 1026-2865" width="36" height="48" decoding="async" onerror="this.remove()"></span></td>
+<td role="cell" class="c-peca"><span class="anc" id="revisado-17tr6jhdzcg"></span><div class="tt" title="[IA] Camiseta - Troca de Black para Perpétuo - 1026-2865 - B1 - H1">1026-2865</div><div class="dt" title="1 vídeo · v1 · IA · Camiseta · Troca de Black para Perpétuo · revisado por Marconi qua 02/12, 13h48"><b>1 vídeo<span class="ver"> · v1</span></b><span class="ult">· Troca de Black para Perpétuo</span><span class="ctx"><span class="sg">· IA</span><span class="sg">· Camiseta</span><span class="sg">· Troca de Black para Perpétuo</span></span></div></td>
+<td role="cell" class="c-sit"><span class="sit">Entregue</span><span class="cu" style="--pc:#008844;--pt:#ffffff">COMPLETE</span></td>
+<td role="cell" class="c-prazo"><span class="pz">qua 02/12</span><small class="ent">entregue qua 17h22</small></td>
+<td role="cell" class="c-onde"><span class="q" title="Joana">Joana</span><span class="d" title="Demandante Victor"><span class="dl">Demandante Victor</span><span class="dc">Dem. Victor</span></span></td>
+<td role="cell" class="c-link"><a class="ir" href="https://pipeline-videos.marconi-reis.chatgpt.site/revisar/43ca7c2f-a9dd-4901-b383-5abefb678d12" target="_blank" rel="noopener noreferrer" aria-label="Abrir a entrega de 1026-2865">Entrega<svg width="9" height="9" viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M3 1.5h5.5V7M8.2 1.8 1.5 8.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></td>
+</tr>
+<tr role="row" class="e-entregue pz2 tem-link" id="concluido-17tr6jhdzca">
+<td role="cell" class="c-st"><i class="pt" role="img" aria-label="Entregue"></i></td>
+<td role="cell" class="c-mini"><span class="mini" style="--pc:#008844;--pt:#ffffff"><b aria-hidden="true">1v</b><img src="thumbs/afa3fe286ef1e520.jpg" alt="Quadro de 1126-1114" width="36" height="48" decoding="async" onerror="this.remove()"></span></td>
+<td role="cell" class="c-peca"><span class="anc" id="revisado-17tr6jhdzca"></span><div class="tt" title="[IA] Camiseta - Troca de Black para Perpétuo - 1126-1114 - B1 - H1">1126-1114</div><div class="dt" title="1 vídeo · v1 · IA · Camiseta · Troca de Black para Perpétuo · revisado por Marconi qua 02/12, 13h48"><b>1 vídeo<span class="ver"> · v1</span></b><span class="ult">· Troca de Black para Perpétuo</span><span class="ctx"><span class="sg">· IA</span><span class="sg">· Camiseta</span><span class="sg">· Troca de Black para Perpétuo</span></span></div></td>
+<td role="cell" class="c-sit"><span class="sit">Entregue</span><span class="cu" style="--pc:#008844;--pt:#ffffff">COMPLETE</span></td>
+<td role="cell" class="c-prazo"><span class="pz">qua 02/12</span><small class="ent">entregue qua 17h22</small></td>
+<td role="cell" class="c-onde"><span class="q" title="Marconi">Marconi</span><span class="d" title="Editor e demandante"><span class="dl">Editor e demandante</span><span class="dc">Editor e dem.</span></span></td>
+<td role="cell" class="c-link"><a class="ir" href="https://pipeline-videos.marconi-reis.chatgpt.site/revisar/0e54dec2-0ab0-4f0d-8239-55617c9e82e1" target="_blank" rel="noopener noreferrer" aria-label="Abrir a entrega de 1126-1114">Entrega<svg width="9" height="9" viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M3 1.5h5.5V7M8.2 1.8 1.5 8.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></td>
+</tr>
+<tr role="row" class="e-entregue pz2 tem-link" id="concluido-17tr6jhdzby">
+<td role="cell" class="c-st"><i class="pt" role="img" aria-label="Entregue"></i></td>
+<td role="cell" class="c-mini"><span class="mini" style="--pc:#008844;--pt:#ffffff"><b aria-hidden="true">1v</b><img src="thumbs/5981f99a378a48fb.jpg" alt="Quadro de 1126-261" width="36" height="48" decoding="async" onerror="this.remove()"></span></td>
+<td role="cell" class="c-peca"><span class="anc" id="revisado-17tr6jhdzby"></span><div class="tt" title="[IA] Camiseta - Troca de Black para Perpétuo - 1126-261 - B1 - H1">1126-261</div><div class="dt" title="1 vídeo · v1 · IA · Camiseta · Troca de Black para Perpétuo · revisado por Marconi qua 02/12, 14h11"><b>1 vídeo<span class="ver"> · v1</span></b><span class="ult">· Troca de Black para Perpétuo</span><span class="ctx"><span class="sg">· IA</span><span class="sg">· Camiseta</span><span class="sg">· Troca de Black para Perpétuo</span></span></div></td>
+<td role="cell" class="c-sit"><span class="sit">Entregue</span><span class="cu" style="--pc:#008844;--pt:#ffffff">COMPLETE</span></td>
+<td role="cell" class="c-prazo"><span class="pz">qua 02/12</span><small class="ent">entregue qua 17h22</small></td>
+<td role="cell" class="c-onde"><span class="q" title="Joana">Joana</span><span class="d" title="Editor e demandante"><span class="dl">Editor e demandante</span><span class="dc">Editor e dem.</span></span></td>
+<td role="cell" class="c-link"><a class="ir" href="https://pipeline-videos.marconi-reis.chatgpt.site/revisar/e2ccd770-684a-4896-8500-2b244d548027" target="_blank" rel="noopener noreferrer" aria-label="Abrir a entrega de 1126-261">Entrega<svg width="9" height="9" viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M3 1.5h5.5V7M8.2 1.8 1.5 8.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></td>
+</tr>
+<tr role="row" class="e-entregue pz2 tem-link" id="concluido-17tr6jhdzbp">
+<td role="cell" class="c-st"><i class="pt" role="img" aria-label="Entregue"></i></td>
+<td role="cell" class="c-mini"><span class="mini" style="--pc:#008844;--pt:#ffffff"><b aria-hidden="true">1v</b><img src="thumbs/dc79138b3934954c.jpg" alt="Quadro de 1026-3355" width="36" height="48" decoding="async" onerror="this.remove()"></span></td>
+<td role="cell" class="c-peca"><span class="anc" id="revisado-17tr6jhdzbp"></span><div class="tt" title="[IA] Camiseta - Troca de Black para Perpétuo - 1026-3355 - B1 - H1">1026-3355</div><div class="dt" title="1 vídeo · v1 · IA · Camiseta · Troca de Black para Perpétuo · revisado por Marconi qua 02/12, 14h42"><b>1 vídeo<span class="ver"> · v1</span></b><span class="ult">· Troca de Black para Perpétuo</span><span class="ctx"><span class="sg">· IA</span><span class="sg">· Camiseta</span><span class="sg">· Troca de Black para Perpétuo</span></span></div></td>
+<td role="cell" class="c-sit"><span class="sit">Entregue</span><span class="cu" style="--pc:#008844;--pt:#ffffff">COMPLETE</span></td>
+<td role="cell" class="c-prazo"><span class="pz">qua 02/12</span><small class="ent">entregue qua 17h22</small></td>
+<td role="cell" class="c-onde"><span class="q" title="Marconi">Marconi</span><span class="d" title="Demandante Victor"><span class="dl">Demandante Victor</span><span class="dc">Dem. Victor</span></span></td>
+<td role="cell" class="c-link"><a class="ir" href="https://pipeline-videos.marconi-reis.chatgpt.site/revisar/df03b2a9-df86-4f37-9a70-59329410cad0" target="_blank" rel="noopener noreferrer" aria-label="Abrir a entrega de 1026-3355">Entrega<svg width="9" height="9" viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M3 1.5h5.5V7M8.2 1.8 1.5 8.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></td>
+</tr>
+<tr role="row" class="e-entregue pz2 tem-link" id="concluido-17tr6jhdzbm">
+<td role="cell" class="c-st"><i class="pt" role="img" aria-label="Entregue"></i></td>
+<td role="cell" class="c-mini"><span class="mini" style="--pc:#008844;--pt:#ffffff"><b aria-hidden="true">1v</b><img src="thumbs/d637ed1fc5041d9c.jpg" alt="Quadro de 1126-1319" width="36" height="48" decoding="async" onerror="this.remove()"></span></td>
+<td role="cell" class="c-peca"><span class="anc" id="revisado-17tr6jhdzbm"></span><div class="tt" title="[IA] Camiseta - Troca de Black para Perpétuo - 1126-1319 - B1 - H1">1126-1319</div><div class="dt" title="1 vídeo · v1 · IA · Camiseta · Troca de Black para Perpétuo · revisado por Marconi qua 02/12, 14h08"><b>1 vídeo<span class="ver"> · v1</span></b><span class="ult">· Troca de Black para Perpétuo</span><span class="ctx"><span class="sg">· IA</span><span class="sg">· Camiseta</span><span class="sg">· Troca de Black para Perpétuo</span></span></div></td>
+<td role="cell" class="c-sit"><span class="sit">Entregue</span><span class="cu" style="--pc:#008844;--pt:#ffffff">COMPLETE</span></td>
+<td role="cell" class="c-prazo"><span class="pz">qua 02/12</span><small class="ent">entregue qua 17h22</small></td>
+<td role="cell" class="c-onde"><span class="q" title="Marconi">Marconi</span><span class="d" title="Editor e demandante"><span class="dl">Editor e demandante</span><span class="dc">Editor e dem.</span></span></td>
+<td role="cell" class="c-link"><a class="ir" href="https://pipeline-videos.marconi-reis.chatgpt.site/revisar/2a28582e-991c-44d5-abf2-80983bb126d9" target="_blank" rel="noopener noreferrer" aria-label="Abrir a entrega de 1126-1319">Entrega<svg width="9" height="9" viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M3 1.5h5.5V7M8.2 1.8 1.5 8.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></td>
+</tr>
+<tr role="row" class="e-entregue pz2 tem-link" id="concluido-17tr6jhdzb9">
+<td role="cell" class="c-st"><i class="pt" role="img" aria-label="Entregue"></i></td>
+<td role="cell" class="c-mini"><span class="mini" style="--pc:#008844;--pt:#ffffff"><b aria-hidden="true">1v</b><img src="thumbs/ee57de38cd102804.jpg" alt="Quadro de 1026-3350" width="36" height="48" decoding="async" onerror="this.remove()"></span></td>
+<td role="cell" class="c-peca"><span class="anc" id="revisado-17tr6jhdzb9"></span><div class="tt" title="[IA] Camiseta - Troca de Black para Perpétuo - 1026-3350 - B1 - H1">1026-3350</div><div class="dt" title="1 vídeo · v1 · IA · Camiseta · Troca de Black para Perpétuo · revisado por Marconi qua 02/12, 14h45"><b>1 vídeo<span class="ver"> · v1</span></b><span class="ult">· Troca de Black para Perpétuo</span><span class="ctx"><span class="sg">· IA</span><span class="sg">· Camiseta</span><span class="sg">· Troca de Black para Perpétuo</span></span></div></td>
+<td role="cell" class="c-sit"><span class="sit">Entregue</span><span class="cu" style="--pc:#008844;--pt:#ffffff">COMPLETE</span></td>
+<td role="cell" class="c-prazo"><span class="pz">qua 02/12</span><small class="ent">entregue qua 17h22</small></td>
+<td role="cell" class="c-onde"><span class="q" title="Marconi">Marconi</span><span class="d" title="Editor e demandante"><span class="dl">Editor e demandante</span><span class="dc">Editor e dem.</span></span></td>
+<td role="cell" class="c-link"><a class="ir" href="https://pipeline-videos.marconi-reis.chatgpt.site/revisar/965acb93-a57f-4e17-a020-1e3ed7ea0990" target="_blank" rel="noopener noreferrer" aria-label="Abrir a entrega de 1026-3350">Entrega<svg width="9" height="9" viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M3 1.5h5.5V7M8.2 1.8 1.5 8.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></td>
+</tr>
+<tr role="row" class="e-entregue pz2 tem-link" id="concluido-17tr6jhdzb1">
+<td role="cell" class="c-st"><i class="pt" role="img" aria-label="Entregue"></i></td>
+<td role="cell" class="c-mini"><span class="mini" style="--pc:#008844;--pt:#ffffff"><b aria-hidden="true">1v</b><img src="thumbs/8f80cb912db8c7ec.jpg" alt="Quadro de 1026-2473" width="36" height="48" decoding="async" onerror="this.remove()"></span></td>
+<td role="cell" class="c-peca"><div class="tt" title="[IA] Camiseta - Troca de Black para Perpétuo - 1026-2473 - B1 - H1">1026-2473</div><div class="dt" title="1 vídeo · v1 · IA · Camiseta · Troca de Black para Perpétuo"><b>1 vídeo<span class="ver"> · v1</span></b><span class="ult">· Troca de Black para Perpétuo</span><span class="ctx"><span class="sg">· IA</span><span class="sg">· Camiseta</span><span class="sg">· Troca de Black para Perpétuo</span></span></div></td>
+<td role="cell" class="c-sit"><span class="sit">Entregue</span><span class="cu" style="--pc:#008844;--pt:#ffffff">COMPLETE</span></td>
+<td role="cell" class="c-prazo"><span class="pz">qua 02/12</span><small class="ent">entregue qua 17h22</small></td>
+<td role="cell" class="c-onde"><span class="q" title="Joana">Joana</span><span class="d" title="Editor e demandante"><span class="dl">Editor e demandante</span><span class="dc">Editor e dem.</span></span></td>
+<td role="cell" class="c-link"><a class="ir" href="https://pipeline-videos.marconi-reis.chatgpt.site/revisar/3b4a65df-55fb-4d86-8f2f-b6e349ab38ce" target="_blank" rel="noopener noreferrer" aria-label="Abrir a entrega de 1026-2473">Entrega<svg width="9" height="9" viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M3 1.5h5.5V7M8.2 1.8 1.5 8.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></td>
+</tr>
+<tr role="row" class="e-entregue pz2 tem-link" id="concluido-17tr6jhdzau">
+<td role="cell" class="c-st"><i class="pt" role="img" aria-label="Entregue"></i></td>
+<td role="cell" class="c-mini"><span class="mini" style="--pc:#008844;--pt:#ffffff"><b aria-hidden="true">1v</b><img src="thumbs/0669f9fbe9e2d835.jpg" alt="Quadro de 1126-1356" width="36" height="48" decoding="async" onerror="this.remove()"></span></td>
+<td role="cell" class="c-peca"><span class="anc" id="revisado-17tr6jhdzau"></span><div class="tt" title="[IA] Camiseta - Troca de Black para Perpétuo - 1126-1356 - B1 - H1">1126-1356</div><div class="dt" title="1 vídeo · v1 · IA · Camiseta · Troca de Black para Perpétuo · revisado por Marconi qua 02/12, 14h48"><b>1 vídeo<span class="ver"> · v1</span></b><span class="ult">· Troca de Black para Perpétuo</span><span class="ctx"><span class="sg">· IA</span><span class="sg">· Camiseta</span><span class="sg">· Troca de Black para Perpétuo</span></span></div></td>
+<td role="cell" class="c-sit"><span class="sit">Entregue</span><span class="cu" style="--pc:#008844;--pt:#ffffff">COMPLETE</span></td>
+<td role="cell" class="c-prazo"><span class="pz">qua 02/12</span><small class="ent">entregue qua 17h22</small></td>
+<td role="cell" class="c-onde"><span class="q" title="Marconi">Marconi</span><span class="d" title="Editor e demandante"><span class="dl">Editor e demandante</span><span class="dc">Editor e dem.</span></span></td>
+<td role="cell" class="c-link"><a class="ir" href="https://pipeline-videos.marconi-reis.chatgpt.site/revisar/508fd768-047d-4b55-8bee-67131af93eba" target="_blank" rel="noopener noreferrer" aria-label="Abrir a entrega de 1126-1356">Entrega<svg width="9" height="9" viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M3 1.5h5.5V7M8.2 1.8 1.5 8.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></td>
+</tr>
+<tr role="row" class="e-entregue pz2 tem-link" id="concluido-17tr6jhdzaj">
+<td role="cell" class="c-st"><i class="pt" role="img" aria-label="Entregue"></i></td>
+<td role="cell" class="c-mini"><span class="mini" style="--pc:#008844;--pt:#ffffff"><b aria-hidden="true">1v</b><img src="thumbs/bcff62906f45ae36.jpg" alt="Quadro de 1026-2720" width="36" height="48" decoding="async" onerror="this.remove()"></span></td>
+<td role="cell" class="c-peca"><span class="anc" id="revisado-17tr6jhdzaj"></span><div class="tt" title="[IA] Camiseta - Troca de Black para Perpétuo - 1026-2720 - B1 - H1">1026-2720</div><div class="dt" title="1 vídeo · v1 · IA · Camiseta · Troca de Black para Perpétuo · revisado por Marconi qua 02/12, 15h27"><b>1 vídeo<span class="ver"> · v1</span></b><span class="ult">· Troca de Black para Perpétuo</span><span class="ctx"><span class="sg">· IA</span><span class="sg">· Camiseta</span><span class="sg">· Troca de Black para Perpétuo</span></span></div></td>
+<td role="cell" class="c-sit"><span class="sit">Entregue</span><span class="cu" style="--pc:#008844;--pt:#ffffff">COMPLETE</span></td>
+<td role="cell" class="c-prazo"><span class="pz">qua 02/12</span><small class="ent">entregue qua 17h22</small></td>
+<td role="cell" class="c-onde"><span class="q" title="Marconi">Marconi</span><span class="d" title="Demandante Victor"><span class="dl">Demandante Victor</span><span class="dc">Dem. Victor</span></span></td>
+<td role="cell" class="c-link"><a class="ir" href="https://pipeline-videos.marconi-reis.chatgpt.site/revisar/11a5f3ed-a5f8-4674-8131-12c70bdb46aa" target="_blank" rel="noopener noreferrer" aria-label="Abrir a entrega de 1026-2720">Entrega<svg width="9" height="9" viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M3 1.5h5.5V7M8.2 1.8 1.5 8.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></td>
+</tr>
+<tr role="row" class="e-entregue pz2 tem-link" id="concluido-17tr6jhdzad">
+<td role="cell" class="c-st"><i class="pt" role="img" aria-label="Entregue"></i></td>
+<td role="cell" class="c-mini"><span class="mini" style="--pc:#008844;--pt:#ffffff"><b aria-hidden="true">1v</b><img src="thumbs/c05b1e7029f71ba6.jpg" alt="Quadro de 1126-1331" width="36" height="48" decoding="async" onerror="this.remove()"></span></td>
+<td role="cell" class="c-peca"><span class="anc" id="revisado-17tr6jhdzad"></span><div class="tt" title="[IA] Camiseta - Troca de Black para Perpétuo - 1126-1331 - B1 - H1">1126-1331</div><div class="dt" title="1 vídeo · v1 · IA · Camiseta · Troca de Black para Perpétuo · revisado por Marconi qua 02/12, 15h06"><b>1 vídeo<span class="ver"> · v1</span></b><span class="ult">· Troca de Black para Perpétuo</span><span class="ctx"><span class="sg">· IA</span><span class="sg">· Camiseta</span><span class="sg">· Troca de Black para Perpétuo</span></span></div></td>
+<td role="cell" class="c-sit"><span class="sit">Entregue</span><span class="cu" style="--pc:#008844;--pt:#ffffff">COMPLETE</span></td>
+<td role="cell" class="c-prazo"><span class="pz">qua 02/12</span><small class="ent">entregue qua 17h22</small></td>
+<td role="cell" class="c-onde"><span class="q" title="Marconi">Marconi</span><span class="d" title="Editor e demandante"><span class="dl">Editor e demandante</span><span class="dc">Editor e dem.</span></span></td>
+<td role="cell" class="c-link"><a class="ir" href="https://pipeline-videos.marconi-reis.chatgpt.site/revisar/e1ec2b6b-014f-4f42-91dc-ef296e1f5587" target="_blank" rel="noopener noreferrer" aria-label="Abrir a entrega de 1126-1331">Entrega<svg width="9" height="9" viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M3 1.5h5.5V7M8.2 1.8 1.5 8.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></td>
+</tr>
+<tr role="row" class="e-entregue pz2 tem-link" id="concluido-17tr6jhdzaa">
+<td role="cell" class="c-st"><i class="pt" role="img" aria-label="Entregue"></i></td>
+<td role="cell" class="c-mini"><span class="mini" style="--pc:#008844;--pt:#ffffff"><b aria-hidden="true">1v</b><img src="thumbs/b2960ccb118b0dd4.jpg" alt="Quadro de 1126-1343" width="36" height="48" decoding="async" onerror="this.remove()"></span></td>
+<td role="cell" class="c-peca"><span class="anc" id="revisado-17tr6jhdzaa"></span><div class="tt" title="[IA] Camiseta - Troca de Black para Perpétuo - 1126-1343 - B1 - H1">1126-1343</div><div class="dt" title="1 vídeo · v2 · IA · Camiseta · Troca de Black para Perpétuo · revisado por Marconi qua 02/12, 15h13"><b>1 vídeo<span class="ver"> · v2</span></b><span class="ult">· Troca de Black para Perpétuo</span><span class="ctx"><span class="sg">· IA</span><span class="sg">· Camiseta</span><span class="sg">· Troca de Black para Perpétuo</span></span></div></td>
+<td role="cell" class="c-sit"><span class="sit">Entregue</span><span class="cu" style="--pc:#008844;--pt:#ffffff">COMPLETE</span></td>
+<td role="cell" class="c-prazo"><span class="pz">qua 02/12</span><small class="ent">entregue qua 17h22</small></td>
+<td role="cell" class="c-onde"><span class="q" title="Marconi">Marconi</span><span class="d" title="Editor e demandante"><span class="dl">Editor e demandante</span><span class="dc">Editor e dem.</span></span></td>
+<td role="cell" class="c-link"><a class="ir" href="https://pipeline-videos.marconi-reis.chatgpt.site/revisar/06bb6de2-5e92-4e61-ab68-403ec117e0b7" target="_blank" rel="noopener noreferrer" aria-label="Abrir a entrega de 1126-1343">Entrega<svg width="9" height="9" viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M3 1.5h5.5V7M8.2 1.8 1.5 8.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></td>
+</tr>
+<tr role="row" class="e-entregue pz2 tem-link" id="concluido-17tr6jhdza3">
+<td role="cell" class="c-st"><i class="pt" role="img" aria-label="Entregue"></i></td>
+<td role="cell" class="c-mini"><span class="mini" style="--pc:#008844;--pt:#ffffff"><b aria-hidden="true">1v</b><img src="thumbs/c44497b0b5d60851.jpg" alt="Quadro de 1126-1396" width="36" height="48" decoding="async" onerror="this.remove()"></span></td>
+<td role="cell" class="c-peca"><span class="anc" id="revisado-17tr6jhdza3"></span><div class="tt" title="[IA] Camiseta - Troca de Black para Perpétuo - 1126-1396 - B1 - H1">1126-1396</div><div class="dt" title="1 vídeo · v1 · IA · Camiseta · Troca de Black para Perpétuo · revisado por Marconi qua 02/12, 15h10"><b>1 vídeo<span class="ver"> · v1</span></b><span class="ult">· Troca de Black para Perpétuo</span><span class="ctx"><span class="sg">· IA</span><span class="sg">· Camiseta</span><span class="sg">· Troca de Black para Perpétuo</span></span></div></td>
+<td role="cell" class="c-sit"><span class="sit">Entregue</span><span class="cu" style="--pc:#008844;--pt:#ffffff">COMPLETE</span></td>
+<td role="cell" class="c-prazo"><span class="pz">qua 02/12</span><small class="ent">entregue qua 17h22</small></td>
+<td role="cell" class="c-onde"><span class="q" title="Joana">Joana</span><span class="d" title="Editor e demandante"><span class="dl">Editor e demandante</span><span class="dc">Editor e dem.</span></span></td>
+<td role="cell" class="c-link"><a class="ir" href="https://pipeline-videos.marconi-reis.chatgpt.site/revisar/42d1846d-9cc8-44cf-9954-c77b725ed9aa" target="_blank" rel="noopener noreferrer" aria-label="Abrir a entrega de 1126-1396">Entrega<svg width="9" height="9" viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M3 1.5h5.5V7M8.2 1.8 1.5 8.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></td>
+</tr>
+<tr role="row" class="e-entregue pz2 tem-link" id="concluido-17tr6jhdz7d">
+<td role="cell" class="c-st"><i class="pt" role="img" aria-label="Entregue"></i></td>
+<td role="cell" class="c-mini"><span class="mini" style="--pc:#008844;--pt:#ffffff"><b aria-hidden="true">1v</b><img src="thumbs/5301c0388aa22072.jpg" alt="Quadro de 1126-758" width="36" height="48" decoding="async" onerror="this.remove()"></span></td>
+<td role="cell" class="c-peca"><span class="anc" id="revisado-17tr6jhdz7d"></span><div class="tt" title="[IA] Camiseta - Troca de Black para Perpétuo - 1126-758 - B1 - H1">1126-758</div><div class="dt" title="1 vídeo · v1 · IA · Camiseta · Troca de Black para Perpétuo · revisado por Marconi qua 02/12, 14h59"><b>1 vídeo<span class="ver"> · v1</span></b><span class="ult">· Troca de Black para Perpétuo</span><span class="ctx"><span class="sg">· IA</span><span class="sg">· Camiseta</span><span class="sg">· Troca de Black para Perpétuo</span></span></div></td>
+<td role="cell" class="c-sit"><span class="sit">Entregue</span><span class="cu" style="--pc:#008844;--pt:#ffffff">COMPLETE</span></td>
+<td role="cell" class="c-prazo"><span class="pz">qua 02/12</span><small class="ent">entregue qua 17h22</small></td>
+<td role="cell" class="c-onde"><span class="q" title="Joana">Joana</span><span class="d" title="Editor e demandante"><span class="dl">Editor e demandante</span><span class="dc">Editor e dem.</span></span></td>
+<td role="cell" class="c-link"><a class="ir" href="https://pipeline-videos.marconi-reis.chatgpt.site/revisar/f9423d27-0ada-485f-b76d-70e477d730b5" target="_blank" rel="noopener noreferrer" aria-label="Abrir a entrega de 1126-758">Entrega<svg width="9" height="9" viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M3 1.5h5.5V7M8.2 1.8 1.5 8.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></td>
+</tr>
+<tr role="row" class="e-entregue pz2 tem-link" id="concluido-17tr6jhdz76">
+<td role="cell" class="c-st"><i class="pt" role="img" aria-label="Entregue"></i></td>
+<td role="cell" class="c-mini"><span class="mini" style="--pc:#008844;--pt:#ffffff"><b aria-hidden="true">1v</b><img src="thumbs/66f093d30ddbce66.jpg" alt="Quadro de 1126-1225" width="36" height="48" decoding="async" onerror="this.remove()"></span></td>
+<td role="cell" class="c-peca"><span class="anc" id="revisado-17tr6jhdz76"></span><div class="tt" title="[IA] Camiseta - Troca de Black para Perpétuo - 1126-1225 - B1 - H1">1126-1225</div><div class="dt" title="1 vídeo · v1 · IA · Camiseta · Troca de Black para Perpétuo · revisado por Marconi qua 02/12, 15h29"><b>1 vídeo<span class="ver"> · v1</span></b><span class="ult">· Troca de Black para Perpétuo</span><span class="ctx"><span class="sg">· IA</span><span class="sg">· Camiseta</span><span class="sg">· Troca de Black para Perpétuo</span></span></div></td>
+<td role="cell" class="c-sit"><span class="sit">Entregue</span><span class="cu" style="--pc:#008844;--pt:#ffffff">COMPLETE</span></td>
+<td role="cell" class="c-prazo"><span class="pz">qua 02/12</span><small class="ent">entregue qua 17h22</small></td>
+<td role="cell" class="c-onde"><span class="q" title="Joana">Joana</span><span class="d" title="Editor e demandante"><span class="dl">Editor e demandante</span><span class="dc">Editor e dem.</span></span></td>
+<td role="cell" class="c-link"><a class="ir" href="https://pipeline-videos.marconi-reis.chatgpt.site/revisar/a50e9e97-3f67-4e23-9613-cbefef44cbdc" target="_blank" rel="noopener noreferrer" aria-label="Abrir a entrega de 1126-1225">Entrega<svg width="9" height="9" viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M3 1.5h5.5V7M8.2 1.8 1.5 8.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></td>
+</tr>
+<tr role="row" class="e-entregue pz2 tem-link" id="concluido-17tr6jhdz6q">
+<td role="cell" class="c-st"><i class="pt" role="img" aria-label="Entregue"></i></td>
+<td role="cell" class="c-mini"><span class="mini" style="--pc:#008844;--pt:#ffffff"><b aria-hidden="true">1v</b><img src="thumbs/9aff278e9efaea82.jpg" alt="Quadro de 1126-174" width="36" height="48" decoding="async" onerror="this.remove()"></span></td>
+<td role="cell" class="c-peca"><span class="anc" id="revisado-17tr6jhdz6q"></span><div class="tt" title="[IA] Camiseta - Troca de Black para Perpétuo - 1126-174 - B1 - H1">1126-174</div><div class="dt" title="1 vídeo · v1 · IA · Camiseta · Troca de Black para Perpétuo · revisado por Marconi qua 02/12, 15h31"><b>1 vídeo<span class="ver"> · v1</span></b><span class="ult">· Troca de Black para Perpétuo</span><span class="ctx"><span class="sg">· IA</span><span class="sg">· Camiseta</span><span class="sg">· Troca de Black para Perpétuo</span></span></div></td>
+<td role="cell" class="c-sit"><span class="sit">Entregue</span><span class="cu" style="--pc:#008844;--pt:#ffffff">COMPLETE</span></td>
+<td role="cell" class="c-prazo"><span class="pz">qua 02/12</span><small class="ent">entregue qua 17h22</small></td>
+<td role="cell" class="c-onde"><span class="q" title="Joana">Joana</span><span class="d" title="Editor e demandante"><span class="dl">Editor e demandante</span><span class="dc">Editor e dem.</span></span></td>
+<td role="cell" class="c-link"><a class="ir" href="https://pipeline-videos.marconi-reis.chatgpt.site/revisar/919a1c52-a60f-437c-bbf6-d2679f588777" target="_blank" rel="noopener noreferrer" aria-label="Abrir a entrega de 1126-174">Entrega<svg width="9" height="9" viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M3 1.5h5.5V7M8.2 1.8 1.5 8.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></td>
+</tr>
+<tr role="row" class="e-entregue pz2 tem-link" id="concluido-17tr6jhdz6m">
+<td role="cell" class="c-st"><i class="pt" role="img" aria-label="Entregue"></i></td>
+<td role="cell" class="c-mini"><span class="mini" style="--pc:#008844;--pt:#ffffff"><b aria-hidden="true">1v</b><img src="thumbs/2ceaa3fccac4467d.jpg" alt="Quadro de 1126-175" width="36" height="48" decoding="async" onerror="this.remove()"></span></td>
+<td role="cell" class="c-peca"><span class="anc" id="revisado-17tr6jhdz6m"></span><div class="tt" title="[IA] Camiseta - Troca de Black para Perpétuo - 1126-175 - B1 - H1">1126-175</div><div class="dt" title="1 vídeo · v1 · IA · Camiseta · Troca de Black para Perpétuo · revisado por Marconi qua 02/12, 15h39"><b>1 vídeo<span class="ver"> · v1</span></b><span class="ult">· Troca de Black para Perpétuo</span><span class="ctx"><span class="sg">· IA</span><span class="sg">· Camiseta</span><span class="sg">· Troca de Black para Perpétuo</span></span></div></td>
+<td role="cell" class="c-sit"><span class="sit">Entregue</span><span class="cu" style="--pc:#008844;--pt:#ffffff">COMPLETE</span></td>
+<td role="cell" class="c-prazo"><span class="pz">qua 02/12</span><small class="ent">entregue qua 17h22</small></td>
+<td role="cell" class="c-onde"><span class="q" title="Joana">Joana</span><span class="d" title="Demandante Victor"><span class="dl">Demandante Victor</span><span class="dc">Dem. Victor</span></span></td>
+<td role="cell" class="c-link"><a class="ir" href="https://pipeline-videos.marconi-reis.chatgpt.site/revisar/7c8ff8aa-52ab-44d1-9103-5837cd96ca7a" target="_blank" rel="noopener noreferrer" aria-label="Abrir a entrega de 1126-175">Entrega<svg width="9" height="9" viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M3 1.5h5.5V7M8.2 1.8 1.5 8.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></td>
+</tr>
+<tr role="row" class="e-entregue pz2 tem-link" id="concluido-17tr6jhdz5x">
+<td role="cell" class="c-st"><i class="pt" role="img" aria-label="Entregue"></i></td>
+<td role="cell" class="c-mini"><span class="mini" style="--pc:#008844;--pt:#ffffff"><b aria-hidden="true">1v</b><img src="thumbs/69b3f53f656cd023.jpg" alt="Quadro de 1126-169" width="36" height="48" decoding="async" onerror="this.remove()"></span></td>
+<td role="cell" class="c-peca"><div class="tt" title="[IA] Camiseta - Troca de Black para Perpétuo - 1126-169 - B1 - H1">1126-169</div><div class="dt" title="1 vídeo · v1 · IA · Camiseta · Troca de Black para Perpétuo"><b>1 vídeo<span class="ver"> · v1</span></b><span class="ult">· Troca de Black para Perpétuo</span><span class="ctx"><span class="sg">· IA</span><span class="sg">· Camiseta</span><span class="sg">· Troca de Black para Perpétuo</span></span></div></td>
+<td role="cell" class="c-sit"><span class="sit">Entregue</span><span class="cu" style="--pc:#008844;--pt:#ffffff">COMPLETE</span></td>
+<td role="cell" class="c-prazo"><span class="pz">qua 02/12</span><small class="ent">entregue qua 17h22</small></td>
+<td role="cell" class="c-onde"><span class="q" title="Marconi">Marconi</span><span class="d" title="Demandante Victor"><span class="dl">Demandante Victor</span><span class="dc">Dem. Victor</span></span></td>
+<td role="cell" class="c-link"><a class="ir" href="https://pipeline-videos.marconi-reis.chatgpt.site/revisar/1fb5760f-4981-49c9-8cff-4ae3a8007158" target="_blank" rel="noopener noreferrer" aria-label="Abrir a entrega de 1126-169">Entrega<svg width="9" height="9" viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M3 1.5h5.5V7M8.2 1.8 1.5 8.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></td>
+</tr>
+<tr role="row" class="e-entregue pz2 tem-link" id="concluido-17tr6jhdz5p">
+<td role="cell" class="c-st"><i class="pt" role="img" aria-label="Entregue"></i></td>
+<td role="cell" class="c-mini"><span class="mini" style="--pc:#008844;--pt:#ffffff"><b aria-hidden="true">1v</b><img src="thumbs/1e2116f3362f633d.jpg" alt="Quadro de 1026-2234" width="36" height="48" decoding="async" onerror="this.remove()"></span></td>
+<td role="cell" class="c-peca"><div class="tt" title="[IA] Camiseta - Troca de Black para Perpétuo - 1026-2234 - B1 - H1">1026-2234</div><div class="dt" title="1 vídeo · v1 · IA · Camiseta · Troca de Black para Perpétuo"><b>1 vídeo<span class="ver"> · v1</span></b><span class="ult">· Troca de Black para Perpétuo</span><span class="ctx"><span class="sg">· IA</span><span class="sg">· Camiseta</span><span class="sg">· Troca de Black para Perpétuo</span></span></div></td>
+<td role="cell" class="c-sit"><span class="sit">Entregue</span><span class="cu" style="--pc:#008844;--pt:#ffffff">COMPLETE</span></td>
+<td role="cell" class="c-prazo"><span class="pz">qua 02/12</span><small class="ent">entregue qua 17h22</small></td>
+<td role="cell" class="c-onde"><span class="q" title="Marconi">Marconi</span><span class="d" title="Demandante ClickBot"><span class="dl">Demandante ClickBot</span><span class="dc">Dem. ClickBot</span></span></td>
+<td role="cell" class="c-link"><a class="ir" href="https://pipeline-videos.marconi-reis.chatgpt.site/revisar/680ad6dc-071a-4fe1-8082-db3c2931fc05" target="_blank" rel="noopener noreferrer" aria-label="Abrir a entrega de 1026-2234">Entrega<svg width="9" height="9" viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M3 1.5h5.5V7M8.2 1.8 1.5 8.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></td>
+</tr>
+<tr role="row" class="e-entregue pz2 tem-link" id="concluido-17tr6jhdz5j">
+<td role="cell" class="c-st"><i class="pt" role="img" aria-label="Entregue"></i></td>
+<td role="cell" class="c-mini"><span class="mini" style="--pc:#008844;--pt:#ffffff"><b aria-hidden="true">1v</b><img src="thumbs/5ba8afda50f050a4.jpg" alt="Quadro de 1126-1222" width="36" height="48" decoding="async" onerror="this.remove()"></span></td>
+<td role="cell" class="c-peca"><div class="tt" title="[IA] Camiseta - Troca de Black para Perpétuo - 1126-1222 - B1 - H1">1126-1222</div><div class="dt" title="1 vídeo · v1 · IA · Camiseta · Troca de Black para Perpétuo"><b>1 vídeo<span class="ver"> · v1</span></b><span class="ult">· Troca de Black para Perpétuo</span><span class="ctx"><span class="sg">· IA</span><span class="sg">· Camiseta</span><span class="sg">· Troca de Black para Perpétuo</span></span></div></td>
+<td role="cell" class="c-sit"><span class="sit">Entregue</span><span class="cu" style="--pc:#008844;--pt:#ffffff">COMPLETE</span></td>
+<td role="cell" class="c-prazo"><span class="pz">qua 02/12</span><small class="ent">entregue qua 17h22</small></td>
+<td role="cell" class="c-onde"><span class="q" title="Joana">Joana</span><span class="d" title="Demandante Victor"><span class="dl">Demandante Victor</span><span class="dc">Dem. Victor</span></span></td>
+<td role="cell" class="c-link"><a class="ir" href="https://pipeline-videos.marconi-reis.chatgpt.site/revisar/d5386afe-9c43-4278-8cb2-e9a060e027f7" target="_blank" rel="noopener noreferrer" aria-label="Abrir a entrega de 1126-1222">Entrega<svg width="9" height="9" viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M3 1.5h5.5V7M8.2 1.8 1.5 8.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></td>
+</tr>
+<tr role="row" class="e-entregue pz2 tem-link" id="concluido-17tr6jhdz5g">
+<td role="cell" class="c-st"><i class="pt" role="img" aria-label="Entregue"></i></td>
+<td role="cell" class="c-mini"><span class="mini" style="--pc:#008844;--pt:#ffffff"><b aria-hidden="true">1v</b><img src="thumbs/6317a0dc4eddb29d.jpg" alt="Quadro de 1126-860" width="36" height="48" decoding="async" onerror="this.remove()"></span></td>
+<td role="cell" class="c-peca"><div class="tt" title="[IA] Camiseta - Troca de Black para Perpétuo - 1126-860 - B1 - H1">1126-860</div><div class="dt" title="1 vídeo · v1 · IA · Camiseta · Troca de Black para Perpétuo"><b>1 vídeo<span class="ver"> · v1</span></b><span class="ult">· Troca de Black para Perpétuo</span><span class="ctx"><span class="sg">· IA</span><span class="sg">· Camiseta</span><span class="sg">· Troca de Black para Perpétuo</span></span></div></td>
+<td role="cell" class="c-sit"><span class="sit">Entregue</span><span class="cu" style="--pc:#008844;--pt:#ffffff">COMPLETE</span></td>
+<td role="cell" class="c-prazo"><span class="pz">qua 02/12</span><small class="ent">entregue qua 17h22</small></td>
+<td role="cell" class="c-onde"><span class="q" title="Joana">Joana</span><span class="d" title="Demandante Victor"><span class="dl">Demandante Victor</span><span class="dc">Dem. Victor</span></span></td>
+<td role="cell" class="c-link"><a class="ir" href="https://pipeline-videos.marconi-reis.chatgpt.site/revisar/1ace155c-af12-443d-9135-28a188f90189" target="_blank" rel="noopener noreferrer" aria-label="Abrir a entrega de 1126-860">Entrega<svg width="9" height="9" viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M3 1.5h5.5V7M8.2 1.8 1.5 8.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></td>
+</tr>
+<tr role="row" class="e-entregue pz2 tem-link" id="concluido-17tr6jhdz50">
+<td role="cell" class="c-st"><i class="pt" role="img" aria-label="Entregue"></i></td>
+<td role="cell" class="c-mini"><span class="mini" style="--pc:#008844;--pt:#ffffff"><b aria-hidden="true">1v</b><img src="thumbs/123bbc7d13ea245e.jpg" alt="Quadro de 1126-1016" width="36" height="48" decoding="async" onerror="this.remove()"></span></td>
+<td role="cell" class="c-peca"><span class="anc" id="revisado-17tr6jhdz50"></span><div class="tt" title="[IA] Camiseta - Troca de Black para Perpétuo - 1126-1016 - B1 - H1">1126-1016</div><div class="dt" title="1 vídeo · v1 · IA · Camiseta · Troca de Black para Perpétuo · revisado por Marconi qua 02/12, 15h25"><b>1 vídeo<span class="ver"> · v1</span></b><span class="ult">· Troca de Black para Perpétuo</span><span class="ctx"><span class="sg">· IA</span><span class="sg">· Camiseta</span><span class="sg">· Troca de Black para Perpétuo</span></span></div></td>
+<td role="cell" class="c-sit"><span class="sit">Entregue</span><span class="cu" style="--pc:#008844;--pt:#ffffff">COMPLETE</span></td>
+<td role="cell" class="c-prazo"><span class="pz">qua 02/12</span><small class="ent">entregue qua 17h22</small></td>
+<td role="cell" class="c-onde"><span class="q" title="Marconi">Marconi</span><span class="d" title="Demandante Victor"><span class="dl">Demandante Victor</span><span class="dc">Dem. Victor</span></span></td>
+<td role="cell" class="c-link"><a class="ir" href="https://pipeline-videos.marconi-reis.chatgpt.site/revisar/91e0f5c9-bb66-4cfa-80fb-93ae8e9bc41e" target="_blank" rel="noopener noreferrer" aria-label="Abrir a entrega de 1126-1016">Entrega<svg width="9" height="9" viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M3 1.5h5.5V7M8.2 1.8 1.5 8.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></td>
+</tr>
+<tr role="row" class="e-entregue pz2 tem-link" id="concluido-17tr6jh15nq">
+<td role="cell" class="c-st"><i class="pt" role="img" aria-label="Entregue"></i></td>
+<td role="cell" class="c-mini"><span class="mini" style="--pc:#008844;--pt:#ffffff"><b aria-hidden="true">1v</b><img src="thumbs/d6de466529165eb4.jpg" alt="Quadro de Carteiro" width="36" height="48" decoding="async" onerror="this.remove()"></span></td>
+<td role="cell" class="c-peca"><span class="anc" id="revisado-17tr6jh15nq"></span><div class="tt" title="[IA] Camiseta - Big Copy IA - Black Friday - Carteiro">Carteiro</div><div class="dt" title="1 vídeo · v15 · IA · Camiseta · Big Copy IA · Black Friday · revisado por Pedro Nasser qua 02/12, 15h37"><b>1 vídeo<span class="ver"> · v15</span></b><span class="ult">· Black Friday</span><span class="ctx"><span class="sg">· IA</span><span class="sg">· Camiseta</span><span class="sg">· Big Copy IA</span><span class="sg">· Black Friday</span></span></div></td>
+<td role="cell" class="c-sit"><span class="sit">Entregue</span><span class="cu" style="--pc:#008844;--pt:#ffffff">COMPLETE</span></td>
+<td role="cell" class="c-prazo"><span class="pz">ter 01/12</span><small class="ent tarde" title="Entregue 1 dia depois do prazo">entregue qua 15h38 · <b class="mais-d">+1 d</b></small></td>
+<td role="cell" class="c-onde"><span class="q" title="Joana">Joana</span><span class="d" title="Demandante Pedro Nasser"><span class="dl">Demandante Pedro Nasser</span><span class="dc">Dem. Pedro Nasser</span></span></td>
+<td role="cell" class="c-link"><a class="ir" href="https://pipeline-videos.marconi-reis.chatgpt.site/revisar/3930c1a1-ccb7-4890-beff-232308368c9d" target="_blank" rel="noopener noreferrer" aria-label="Abrir a entrega de Carteiro">Entrega<svg width="9" height="9" viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M3 1.5h5.5V7M8.2 1.8 1.5 8.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></td>
+</tr>
+<tr role="row" class="e-entregue pz2 tem-link" id="concluido-17tr6jhbhh3">
+<td role="cell" class="c-st"><i class="pt" role="img" aria-label="Entregue"></i></td>
+<td role="cell" class="c-mini"><span class="mini" style="--pc:#008844;--pt:#ffffff"><b aria-hidden="true">10v</b><img src="thumbs/b3b715a451e746e1.jpg" alt="Quadro de Videos para Pagina" width="36" height="48" decoding="async" onerror="this.remove()"></span></td>
+<td role="cell" class="c-peca"><span class="anc" id="revisado-17tr6jhbhh3"></span><div class="tt" title="[IA] Videos para Pagina">Videos para Pagina</div><div class="dt" title="10 vídeos · v1–v4 · IA · revisado por Michele qua 02/12, 13h59"><b>10 vídeos<span class="ver"> · v1–v4</span></b><span class="ctx"><span class="sg">· IA</span></span></div></td>
+<td role="cell" class="c-sit"><span class="sit">Entregue</span><span class="cu" style="--pc:#008844;--pt:#ffffff">COMPLETE</span></td>
+<td role="cell" class="c-prazo"><span class="pz">ter 01/12</span><small class="ent tarde" title="Entregue 1 dia depois do prazo">entregue qua 15h35 · <b class="mais-d">+1 d</b></small></td>
+<td role="cell" class="c-onde"><span class="q" title="Michele e Marconi">Michele e Marconi</span><span class="d" title="Demandante Michele"><span class="dl">Demandante Michele</span><span class="dc">Dem. Michele</span></span></td>
+<td role="cell" class="c-link"><a class="ir" href="https://pipeline-videos.marconi-reis.chatgpt.site/revisar/8647bf2e-0f88-429e-bcfd-2d6bb6a029fe" target="_blank" rel="noopener noreferrer" aria-label="Abrir a entrega de Videos para Pagina">Entrega<svg width="9" height="9" viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M3 1.5h5.5V7M8.2 1.8 1.5 8.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></td>
+</tr>
+<tr role="row" class="vazio e-revisar"><td role="cell" colspan="7"><i class="pt"></i>Nada esperando revisão.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="legenda"><span>Status do ClickUp:</span><span class="cu" style="--pc:#3e63dd;--pt:#ffffff">A GRAVAR</span><span class="cu" style="--pc:#a18072;--pt:#17191b">CAPTADO</span><span class="cu" style="--pc:#f8ae00;--pt:#17191b">A EDITAR</span><span class="cu" style="--pc:#e16b16;--pt:#17191b">EDITANDO</span><span class="cu" style="--pc:#9e49ab;--pt:#ffffff">REVIEW</span><span class="cu" style="--pc:#df7d7d;--pt:#17191b">AJUSTES</span><span class="cu" style="--pc:#008844;--pt:#ffffff">COMPLETE</span></div>
+    <p class="nota">Números em vídeos (hooks × bodies), não em tarefas; ≈ indica quantidade estimada pelo nome da tarefa. Vídeo que já foi para revisão não conta como edição atrasada: o atraso é da revisão, com o revisor. Parada é edição atrasada ou review há mais de 30 dias fora do revisor. Peça revisada desde a última daily aparece uma vez só, na situação em que está agora.</p>
+    <footer><span>Fonte: lista Video do ClickUp e revisor Ultron · <span style="white-space:nowrap">gerado 03/12 às 14h01</span></span><span>Nasser, Head de Marketing Virtual.</span></footer>
+  </main>
+</div>
+<script>
+/* Progressivo e leve; sem ele a página continua inteira (filtro e grupo são CSS). */
+(function () {
+  var d = document, todas = d.getElementById('f-todas');
+  /* filtro × atalho: trocar o filtro limpa a âncora; seguir um atalho volta para "Todas" antes de destacar a linha */
+  var alvo = function () { var id = decodeURIComponent(location.hash.slice(1)); var el = id && d.getElementById(id); return el && el.closest('.tab') ? el : null; };
+  d.querySelectorAll('input[name=f]').forEach(function (r) { r.addEventListener('change', function () { if (alvo()) location.replace('#sem-alvo'); }); });
+  d.querySelectorAll('.alerta a[href^="#"]').forEach(function (a) { a.addEventListener('click', function () { todas.checked = true; }); });
+  var paraTodas = function () { if (alvo()) todas.checked = true; };
+  addEventListener('hashchange', paraTodas); paraTodas();
+  /* tile: além de filtrar, leva até a lista */
+  d.querySelectorAll('.tile').forEach(function (t) { t.addEventListener('click', function () { var p = d.getElementById('pecas'); if (p && p.getBoundingClientRect().top > innerHeight * 0.6) p.scrollIntoView(); }); });
+  /* título que truncou de verdade (e nome encurtado no celular) vira <button>: toque abre o texto inteiro, segundo toque fecha.
+     A avaliação roda de novo sempre que as linhas visíveis mudam: filtro, atalho do alerta, grupo das entregues, resize e fonte. */
+  var desfaz = function (el) { var b = el.querySelector('.tb'), x = b && b.querySelector('.tx'); if (!x) return; while (x.firstChild) el.insertBefore(x.firstChild, b); b.remove(); el.classList.remove('com-botao', 'aberto'); };
+  var botao = function (el) { var b = d.createElement('button'), x = d.createElement('span'); b.type = 'button'; b.className = 'tb'; x.className = 'tx'; b.setAttribute('aria-expanded', 'false'); while (el.firstChild) x.appendChild(el.firstChild); b.appendChild(x); el.appendChild(b); el.classList.add('com-botao');
+    b.addEventListener('click', function () { var ab = b.getAttribute('aria-expanded') === 'true'; b.setAttribute('aria-expanded', ab ? 'false' : 'true'); el.classList.toggle('aberto', !ab); }); };
+  var avaliar = function () {
+    d.querySelectorAll('.tab .tt').forEach(function (t) { var x = t.querySelector('.tx');
+      if (x) { if (!t.classList.contains('aberto') && (!t.offsetParent || x.scrollWidth <= x.clientWidth + 1)) desfaz(t); }
+      else if (t.offsetParent && t.scrollWidth > t.clientWidth + 1) botao(t); });
+    d.querySelectorAll('.tab .q.curto').forEach(function (q) { var tem = !!q.querySelector('.tb'); var curto = q.classList.contains('aberto') || (!!q.offsetParent && getComputedStyle(q.querySelector('.qc')).display !== 'none');
+      if (tem && !curto) desfaz(q); else if (!tem && curto) botao(q); });
+  };
+  var espera, logo = function () { setTimeout(avaliar, 0); setTimeout(avaliar, 160); };
+  avaliar(); if (d.fonts && d.fonts.ready) d.fonts.ready.then(avaliar);
+  addEventListener('resize', function () { clearTimeout(espera); espera = setTimeout(avaliar, 150); });
+  addEventListener('hashchange', logo); d.addEventListener('change', logo); d.addEventListener('click', logo);
+})();
+</script>
+</body>
+</html>
